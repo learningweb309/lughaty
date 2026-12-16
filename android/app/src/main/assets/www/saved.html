@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f8f7f3" />
+  <title>مكتبتي — لُغتي</title>
+  <meta name="description" content="لُغتي — قاموس إنجليزي عربي شامل: أكثر من ١٤٠٠٠ كلمة في ٦٣ مجالاً، ٧٥٠ تعبيراً يومياً، ٩٠ قاعدة مشروحة وتدريب على النطق بالمايك.">
+  <meta name="keywords" content="قاموس إنجليزي عربي, تعلم الإنجليزية, ترجمة, نطق الكلمات, قواعد اللغة الإنجليزية, أفعال إنجليزية, Arabic English dictionary">
+  <meta name="author" content="لُغتي">
+  <meta name="theme-color" content="#0E2E2C">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="لُغتي">
+  <meta property="og:title" content="لُغتي — قاموس إنجليزي عربي وتعلّم النطق">
+  <meta property="og:description" content="١٤٠٦٩ كلمة و٧٥٥ تعبيراً و٩٠ قاعدة — مع نطق أمريكي وبريطاني وتدريب على النطق بالمايك.">
+  <meta property="og:locale" content="ar_SA">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="لُغتي — قاموس إنجليزي عربي">
+  <meta name="twitter:description" content="قاموسك الإنجليزي العربي مع تدريب النطق بالمايك.">
+  <link rel="canonical" href="./">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebSite","name":"لُغتي","inLanguage":"ar","description":"قاموس إنجليزي عربي شامل مع نطق وتدريب صوتي.","potentialAction":{"@type":"SearchAction","target":"./?q={search_term_string}","query-input":"required name=search_term_string"}}
+  </script>
+
+  <!-- الخطوط اختيارية: إن توفرت على الجهاز تُستخدم تلقائياً، وإلا يعمل النظام بخطوط الجهاز -->
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="expressions.css" />
+  <link rel="stylesheet" href="grammar.css" />
+  <link rel="stylesheet" href="enhancements.css" />
+  <link rel="stylesheet" href="brand.css" />
+</head>
+<body data-page="saved">
+  <div class="read-progress" aria-hidden="true"><span></span></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="لُغتي - الرئيسية"><span class="brand-symbol">L<span>.</span></span><span class="brand-name">لُغتي<span class="brand-sub">قاموسك الأقرب إليك</span></span></a>
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="index.html" class="nav-link active" data-nav="home">الرئيسية</a>
+        <a href="translate.html" class="nav-link" data-nav="translate"><svg class="ic nav-ic" aria-hidden="true"><use href="#ic-translate"></use></svg> ترجمة</a>
+        <a href="categories.html" class="nav-link" data-nav="categories">المجالات</a>
+        <a href="words.html" class="nav-link" data-nav="words">الكلمات</a><a href="verbs.html" class="nav-link" data-nav="verbs">الأفعال</a>
+        <a href="expressions.html" class="nav-link" data-nav="expressions">التعبيرات</a>
+        <a href="grammar.html" class="nav-link" data-nav="grammar">القواعد</a>
+<a href="speech.html" class="nav-link" data-nav="speech">تدريب النطق</a>
+        <a href="saved.html" class="nav-link" data-nav="saved">مكتبتي</a>
+      </nav>
+      <div class="header-actions">
+        <button class="accent-toggle" id="accentToggle" aria-label="تبديل اللهجة بين الأمريكية والبريطانية" title="اختر اللهجة: US أمريكية / UK بريطانية">
+          <span class="accent-flag" data-accent-flag>US</span>
+          <span class="accent-label">اللهجة</span>
+        </button>
+        <button class="header-fav" id="headerFav" aria-label="الكلمات المحفوظة">
+          <svg class="ic" aria-hidden="true"><use href="#ic-heart"></use></svg>
+          <span>المحفوظات</span><span class="fav-count" id="favCount">0</span>
+        </button>
+        <button class="header-icon-btn" id="settingsBtn" aria-label="الإعدادات والمظهر" title="الإعدادات">
+          <svg class="ic" aria-hidden="true"><use href="#ic-settings"></use></svg>
+        </button>
+        <div class="quick-wrap">
+          <button class="header-icon-btn" id="quickBtn" aria-label="القائمة السريعة" aria-expanded="false" aria-controls="quickPanel" title="الإعدادات والحساب">
+            <svg class="ic" aria-hidden="true"><use href="#ic-menu"></use></svg>
+          </button>
+          <div class="quick-panel" id="quickPanel" hidden>
+            <button data-quick="settings"><span class="qp-ico s"><svg class="ic" aria-hidden="true"><use href="#ic-settings"></use></svg></span><span class="qp-txt"><strong>إعدادات الموقع</strong><small>الوضع الليلي، الخط، البيانات</small></span><svg class="ic qp-go" aria-hidden="true"><use href="#ic-arrow-ul"></use></svg></button>
+            <button data-quick="look"><span class="qp-ico l"><svg class="ic" aria-hidden="true"><use href="#ic-palette"></use></svg></span><span class="qp-txt"><strong>المظهر والألوان</strong><small>لون الهوية وشكل البطاقات</small></span><svg class="ic qp-go" aria-hidden="true"><use href="#ic-arrow-ul"></use></svg></button>
+            <button data-quick="account"><span class="qp-ico a"><svg class="ic" aria-hidden="true"><use href="#ic-users"></use></svg></span><span class="qp-txt"><strong>الحساب</strong><small>تسجيل الدخول وحفظ بياناتك</small></span><svg class="ic qp-go" aria-hidden="true"><use href="#ic-arrow-ul"></use></svg></button>
+          </div>
+        </div>
+        <button class="menu-button" id="menuButton" aria-label="فتح القائمة"><svg class="ic" aria-hidden="true"><use href="#ic-menu"></use></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+
+    <section class="page-hero container">
+      <span class="section-kicker"><span class="mini-line"></span> مكتبتك الخاصة</span>
+      <h1>المحفوظات <span>مقسّمة حسب المجال</span></h1>
+      <p>كل ما حفظته من كلمات وتعبيرات وقواعد في مكان واحد، مع اختبار نطق بالمايك لما حفظته فقط.</p>
+    </section>
+<section id="saved" class="section container saved-section">
+            <div class="saved-summary" id="savedSummary"></div>
+            <div class="saved-listen" id="savedListen">
+              <div class="sl-head">
+                <span class="sl-title">🎧 اسمع محفوظاتك بالترتيب</span>
+                <span class="sl-hint">من العنصر الأول لآخر عنصر في التبويب اللي مفتوح — تقدر توقف أي وقت</span>
+              </div>
+              <div class="sl-row">
+                <label>من رقم <input id="slFrom" type="number" min="1" value="1" inputmode="numeric"></label>
+                <label>لرقم <input id="slTo" type="number" min="1" value="10" inputmode="numeric"></label>
+                <div class="sl-speeds">
+                  <button class="sl-btn" data-sl-play="slow">🐢 مبطّئ</button>
+                  <button class="sl-btn main" data-sl-play="normal">▶ اسمع عادي</button>
+                  <button class="sl-btn" data-sl-play="fast">🐇 سريع</button>
+                  <button class="sl-btn stop" data-sl-stop>⏹ إيقاف</button>
+                </div>
+              </div>
+              <div class="sl-now" id="slNow"></div>
+            </div>
+      <div class="prog-wrap" id="savedProgress"></div>
+      <div class="subnav" role="tablist" aria-label="نوع المحفوظات">
+        <button data-saved-view="words" class="active" role="tab" aria-selected="true">الكلمات (<span data-saved-count="words">0</span>)</button>
+        <button data-saved-view="phrases" role="tab">التعبيرات (<span data-saved-count="phrases">0</span>)</button>
+        <button data-saved-view="rules" role="tab">القواعد (<span data-saved-count="rules">0</span>)</button>
+</div>
+      <div id="savedGrid" class="saved-grid" style="margin-top:18px"></div>
+      <div class="saved-quiz-cta">
+        <div><strong>جاهز تختبر نفسك في اللي حفظته؟</strong><small>اختبار بالمايك على محفوظاتك بس — نطق صح = صوت نجاح</small></div>
+        <a class="sq-btn" href="#savedQuiz">ابدأ الاختبار <svg class="ic" aria-hidden="true"><use href="#ic-mic"></use></svg></a>
+      </div>
+    </section><div class="page-spacer"></div>
+
+
+    <section class="section container achievements" id="achievements">
+      <div class="ach-head">
+        <span class="section-kicker"><span class="mini-line"></span> تقدّمك ومكافآتك</span>
+        <h2>لوحة <span>الإنجازات</span></h2>
+      </div>
+      <div class="ach-grid" id="achGrid"></div>
+    </section>
+
+    <section id="writeLab" class="section container write-lab">
+      <div class="page-hero-inline">
+        <span class="section-kicker"><span class="mini-line"></span> اكتب واختبر نفسك</span>
+        <h2>سماع · كتابة · اختبار <span>عربي ↔ إنجليزي</span></h2>
+        <p>الأسئلة بتيجي عشوائي من محفوظاتك كلها. تسمع وتشوف الكتابة، وبعدين تختبر نفسك كتابةً: نكتبلك العربي وتكتب إنت الإنجليزي، والعكس — بأسئلة عشوائية ونقاط ومكافآت.</p>
+      </div>
+
+
+      <div class="wr-tabs" role="tablist">
+        <button class="wr-tab active" data-wr-tab="listen" role="tab">🎧 اسمع واكتب</button>
+        <button class="wr-tab" data-wr-tab="ar2en" role="tab">🇸🇦 ← 🇬🇧 عربي لإنجليزي</button>
+        <button class="wr-tab" data-wr-tab="en2ar" role="tab">🇬🇧 ← 🇸🇦 إنجليزي لعربي</button>
+        <button class="wr-tab" data-wr-tab="mix" role="tab">🔀 مختلط عشوائي</button>
+      </div>
+      <div class="wr-range-info" id="wrRangeInfo" style="margin:10px auto 0;text-align:center"></div>
+
+      <div class="wr-shell" id="wrShell">
+        <div class="wr-top">
+          <span class="wr-q" id="wrQ">سؤال ١ من ١٠</span>
+          <div class="pb-track"><span id="wrBar" style="width:0%"></span></div>
+          <span class="wr-score" id="wrScore">٠ نقطة</span>
+          <span class="wr-streak" id="wrStreak">🔥 ٠</span>
+        </div>
+
+        <div class="wr-card">
+          <span class="wr-kind" id="wrKind">اكتب بالإنجليزي</span>
+          <p class="wr-prompt" id="wrPrompt">—</p>
+          <p class="wr-hint" id="wrHint"></p>
+
+          <div class="wr-listen" id="wrListenRow">
+            <button class="wr-say" data-wr-say="normal">🔊 اسمع</button>
+            <button class="wr-say" data-wr-say="slow">🐢 مبطّئ</button>
+            <button class="wr-say" data-wr-say="fast">🐇 سريع</button>
+            <button class="wr-reveal" id="wrReveal">👀 ورّيني الكتابة</button>
+          </div>
+
+          <div class="wr-input-row">
+            <input id="wrInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب هنا…">
+            <button class="wr-submit" id="wrSubmit">تحقّق ✓</button>
+          </div>
+          <div class="wr-cases" id="wrCases"></div>
+          <div class="wr-feedback" id="wrFeedback"></div>
+        </div>
+
+        <div class="wr-foot">
+          <button class="sq-btn ghost" id="wrSkip">تخطّي</button>
+          <button class="sq-btn" id="wrStart">جولة جديدة ↻</button>
+        </div>
+
+        <div class="wr-summary" id="wrSummary" hidden></div>
+      </div>
+    </section>
+
+    <section id="savedQuiz" class="section container quiz-section">
+      
+      <div class="sq-shell" id="sqShell">
+        <div class="sq-empty" id="sqEmpty">
+          <span class="sq-emoji">🎯</span>
+          <strong>لسه محفظتش حاجة</strong>
+          <p>احفظ أي كلمة أو تعبير أو قاعدة الأول، وبعدين ارجع هنا تختبر نفسك فيها بالمايك.</p>
+          <a class="sq-btn" href="words.html">روح استكشف الكلمات</a>
+        </div>
+
+        <div class="sq-game" id="sqGame" hidden>
+          <div class="sq-top">
+            <span class="sq-progress-text" id="sqProgressText">سؤال ١ من ١٠</span>
+            <div class="sq-progress"><span id="sqProgressBar"></span></div>
+            <span class="sq-score" id="sqScore">٠ صح</span>
+          </div>
+
+          <div class="sq-card">
+            <span class="sq-kind" id="sqKind">كلمة محفوظة</span>
+            <p class="sq-prompt" id="sqPrompt">—</p>
+            <p class="sq-ar" id="sqAr"></p>
+            <div class="sq-options" id="sqOptions"></div>
+            <div class="sq-microw">
+              <button class="sq-mic" id="sqMic" aria-label="اقرأ الكلمة بالمايك"><svg class="ic" aria-hidden="true"><use href="#ic-mic"></use></svg></button>
+              <div class="sq-micinfo">
+                <strong id="sqMicState">اضغط المايك واقرأ الكلمة</strong>
+                <small id="sqHeard">المايك هيسمعك ويقارن نطقك بالكلمة</small>
+              </div>
+            </div>
+            <div class="sq-feedback" id="sqFeedback"></div>
+          </div>
+
+          <div class="sq-foot">
+            <button class="sq-btn ghost" id="sqSkip">تخطّي</button>
+            <button class="sq-btn" id="sqRestart">ابدأ من جديد</button>
+            <span class="sq-pool" id="sqPool"></span>
+          </div>
+        </div>
+
+        <div class="sq-done" id="sqDone" hidden>
+          <div class="sq-done-ring"><span id="sqDonePct">٠٪</span></div>
+          <h3 id="sqDoneTitle">خلصت الاختبار!</h3>
+          <p id="sqDoneText"></p>
+          <div class="sq-foot center">
+            <button class="sq-btn" id="sqAgain">اختبرني تاني</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="container footer-inner"><a href="index.html" class="footer-brand"><span class="brand-symbol">L<span>.</span></span><span>لُغتي</span></a><p>مساحة صغيرة لكلمات تأخذك بعيداً.</p><span class="footer-note">صُنع بحب للتعلّم &nbsp; · &nbsp; ٢٠٢٦</span></div></footer>
+
+  <!-- مدرّب النطق المنبثق -->
+  <div class="modal-backdrop mic-coach-backdrop" id="micCoachModal" hidden>
+    <div class="modal mic-coach" role="dialog" aria-modal="true" aria-labelledby="micCoachKicker">
+      <div class="mc-top">
+        <span class="mc-kicker"><svg class="ic" aria-hidden="true"><use href="#ic-mic"></use></svg> <span id="micCoachKicker">تدريب النطق</span></span>
+        <div class="mc-top-end">
+          <span class="mc-lang" id="micCoachLang">إنجليزي</span>
+          <button class="modal-close mc-close" id="micCoachClose" aria-label="إغلاق"><svg class="ic" aria-hidden="true"><use href="#ic-close"></use></svg></button>
+        </div>
+      </div>
+
+      <div class="mc-device" id="micDeviceChip"><span class="mdc-name">المايك</span><span class="mdc-dot"></span><span class="mdc-state">جارٍ الفحص…</span></div>
+
+      <div class="mc-target">
+        <span class="mc-kicker-sm" id="micCoachKind">الكلمة المطلوب نطقها</span>
+        <div class="mc-target-head">
+          <span id="micCoachWord" class="mc-word" lang="en">—</span>
+          <span id="micCoachBest" class="mc-best"></span>
+        </div>
+        <span class="mc-ipa" id="micCoachIpa" hidden></span>
+        <p class="mc-ar" id="micCoachWordAr"></p>
+      </div>
+
+      <div class="mc-stage">
+        <svg class="mc-ring" viewBox="0 0 64 64" aria-hidden="true">
+          <defs><linearGradient id="mcGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FA98F"/><stop offset="1" stop-color="#E1A268"/></linearGradient></defs>
+          <circle class="bg" cx="32" cy="32" r="27"></circle>
+          <circle class="fg" id="micCoachRing" cx="32" cy="32" r="27"></circle>
+        </svg>
+        <button class="mc-mic" id="micCoachBtn" aria-pressed="false" aria-label="ابدأ أو أوقف التسجيل">
+          <svg class="ic" aria-hidden="true"><use href="#ic-mic"></use></svg>
+          <span class="mc-mic-ripple"></span>
+        </button>
+        <div class="mc-heard-box">
+          <span class="mc-label">اللي سمعته منك</span>
+          <div class="mc-heard" id="micCoachHeard"><span class="placeholder">اضغط المايك واقرأ بصوت واضح…</span></div>
+          <div class="mc-verdict" id="micCoachVerdict"><strong>—</strong>لسه ما سمعتش</div>
+        </div>
+      </div>
+
+      <div class="mc-actions">
+        <button class="mc-btn" id="micCoachNormal"><svg class="ic" aria-hidden="true"><use href="#ic-speaker"></use></svg> نطق عادي</button>
+        <button class="mc-btn" id="micCoachSlow"><svg class="ic" aria-hidden="true"><use href="#ic-turtle"></use></svg> نطق مبطّئ</button>
+        <label class="mc-auto"><input type="checkbox" id="micCoachAuto" checked> سجّل تلقائياً عند الفتح</label>
+      </div>
+
+      <p class="mc-hint">الإذن بيتاخد مرة واحدة بس وبيتحفظ للمتصفح ده — بعد كده المايك بيفتح على طول. الصوت بيتحوّل لنص في المتصفح ومش بيتخزّن عندنا.</p>
+    </div>
+  </div>
+
+  <!-- نافذة الإعدادات -->
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <div class="modal settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <button class="modal-close" data-close="settingsModal" aria-label="إغلاق"><svg class="ic" aria-hidden="true"><use href="#ic-close"></use></svg></button>
+      <h2 class="sm-title" id="settingsTitle"><svg class="ic" aria-hidden="true"><use href="#ic-settings"></use></svg> الإعدادات</h2>
+      <div class="settings-tabs" role="tablist">
+        <button data-settings-tab="general" class="active" role="tab">عام</button>
+        <button data-settings-tab="look" role="tab">المظهر</button>
+        <button data-settings-tab="audio" role="tab">الصوت والنطق</button>
+        <button data-settings-tab="data" role="tab">البيانات</button>
+      </div>
+      <div class="settings-body">
+        <div class="settings-pane active" data-pane="general">
+          <label class="set-row"><span><strong>الوضع الليلي</strong><small>مظهر غامق مريح للعين</small></span><input type="checkbox" class="switch" data-setting="dark"></label>
+          <label class="set-row"><span><strong>تقليل الحركة</strong><small>إيقاف الأنيميشن لو بتحس بالدوار</small></span><input type="checkbox" class="switch" data-setting="reduceMotion"></label>
+          <label class="set-row"><span><strong>حجم الخط</strong><small>كبّر أو صغّر نص الموقع</small></span>
+            <select class="set-select" data-setting="fontSize"><option value="sm">صغير</option><option value="md">عادي</option><option value="lg">كبير</option><option value="xl">كبير جداً</option></select></label>
+          <label class="set-row"><span><strong>لهجة النطق</strong><small>أمريكي أو بريطاني</small></span>
+            <select class="set-select" data-setting="accent"><option value="US">🇺🇸 أمريكي</option><option value="UK">🇬🇧 بريطاني</option></select></label>
+          <label class="set-row"><span><strong>لغة الواجهة</strong><small>عربي أو إنجليزي</small></span>
+            <select class="set-select" data-setting="lang"><option value="ar">العربية</option><option value="en">English</option></select></label>
+        </div>
+        <div class="settings-pane" data-pane="look">
+          <div class="set-block"><strong>لون الهوية</strong><small>غيّر لون الموقع الأساسي</small>
+            <div class="swatches" id="themeSwatches">
+              <button data-theme="teal" class="sw active" style="--sw:#0E2E2C" aria-label="أخضر داكن"></button>
+              <button data-theme="sage" class="sw" style="--sw:#3F6B57" aria-label="أخضر مريمي"></button>
+              <button data-theme="amber" class="sw" style="--sw:#B5703A" aria-label="عنبري"></button>
+              <button data-theme="indigo" class="sw" style="--sw:#2E4A6B" aria-label="أزرق"></button>
+              <button data-theme="rose" class="sw" style="--sw:#8C4A56" aria-label="نبيتي"></button>
+            </div>
+          </div>
+          <label class="set-row"><span><strong>خلفية فاتحة أو غامقة</strong><small>بيتحكم في كل الألوان</small></span><input type="checkbox" class="switch" data-setting="dark"></label>
+          <label class="set-row"><span><strong>عرض البطاقات</strong><small>مدمج أو مريح</small></span>
+            <select class="set-select" data-setting="density"><option value="cozy">مريح</option><option value="compact">مدمج</option></select></label>
+        </div>
+        <div class="settings-pane" data-pane="audio">
+          <label class="set-row"><span><strong>سرعة النطق</strong><small>مبطّئ أو عادي أو سريع</small></span>
+            <select class="set-select" data-setting="speed"><option value="slow">مبطّئ</option><option value="normal">عادي</option><option value="fast">سريع</option></select></label>
+          <label class="set-row"><span><strong>تسجيل المايك تلقائياً</strong><small>يبدأ التسجيل أول ما تفتح مدرّب النطق</small></span><input type="checkbox" class="switch" data-setting="micAuto"></label>
+          <label class="set-row"><span><strong>نطق الكلمة عند الضغط عليها</strong><small>سماع النطق فور فتح البطاقة</small></span><input type="checkbox" class="switch" data-setting="autoSpeak"></label>
+          <div class="set-block"><strong>حالة المايك</strong><small id="settingsMicState">جارٍ الفحص…</small>
+            <button class="mc-btn" id="enableMicBtn" style="margin-top:8px"><svg class="ic" aria-hidden="true"><use href="#ic-mic"></use></svg> اسمح بالمايك الآن (مرة واحدة)</button>
+          </div>
+        </div>
+        <div class="settings-pane" data-pane="data">
+          <div class="set-row"><span><strong>محفوظاتي</strong><small id="dataSavedCount">—</small></span><button class="mc-btn" data-goto="saved" style="background:#fff;color:#2E6350;border:1px solid #DDE7DA">افتح مكتبتي</button></div>
+          <div class="set-row"><span><strong>تصدير نسخة احتياطية</strong><small>ملف JSON بكل محفوظاتك وإعداداتك</small></span><button class="mc-btn" id="exportBtn" style="background:#fff;color:#2E6350;border:1px solid #DDE7DA">تصدير</button></div>
+          <div class="set-row"><span><strong>استيراد نسخة</strong><small>رجّع محفوظاتك من ملف</small></span><label class="mc-btn" style="cursor:pointer">اختر ملف<input type="file" id="importBtn" accept="application/json" hidden></label></div>
+          <div class="set-row"><span><strong>مسح نتائج النطق</strong><small>حذف سجل أفضل النتائج</small></span><button class="mc-btn" id="clearMicScores" style="background:#fff;color:#B4553F;border:1px solid #F0D9D2">مسح</button></div>
+          <div class="set-row"><span><strong>تصفير الموقع</strong><small>حذف كل المحفوظات والإعدادات</small></span><button class="mc-btn" id="resetAll" style="background:#fff;color:#B4553F;border:1px solid #F0D9D2">حذف الكل</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة الحساب -->
+  <div class="modal-backdrop" id="accountModal" hidden>
+    <div class="modal account-modal" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+      <button class="modal-close" data-close="accountModal" aria-label="إغلاق"><svg class="ic" aria-hidden="true"><use href="#ic-close"></use></svg></button>
+      <h2 class="sm-title" id="accountTitle"><svg class="ic" aria-hidden="true"><use href="#ic-users"></use></svg> الحساب</h2>
+      <div id="accountBody"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="storyModal" hidden><div class="modal story-modal" role="dialog" aria-modal="true" aria-labelledby="storyTitle"><button class="modal-close" data-close="storyModal" aria-label="إغلاق"><svg class="ic" aria-hidden="true"><use href="#ic-close"></use></svg></button><div id="storyModalContent"></div></div></div>
+  
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="icons.js"></script>
+  <script src="data-extra.js"></script>
+  <script src="data-more.js"></script>
+  <script src="data-grammar.js"></script>
+  <script src="data-more2.js"></script>
+  <script src="data-plus.js"></script>
+  <script src="data-phrases2.js"></script>
+  <script src="data-bulk.js"></script>
+  <script src="data-10k.js"></script>
+<script src="base-data.js"></script>
+  <script src="modal-inject.js"></script>
+  <script src="progress.js"></script>
+  <script src="sfx.js"></script>
+  <script src="verbs-data.js"></script>
+  <script src="writelab.js"></script>
+<script src="anim.js"></script>
+  <script src="data-senses.js"></script>
+  <script src="speech.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>

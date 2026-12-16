@@ -1,0 +1,125 @@
+/* ============================================================
+   لُغتي — الأيقونات، مبدّل اللهجة، وقسم القواعد
+   ============================================================ */
+
+/* ---------- خطوط آمنة تعمل بدون إنترنت ---------- */
+body,button,input,select,textarea{font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,'Noto Naskh Arabic',Arial,sans-serif}
+[lang="en"],.word-en,.word-phonetic,.phrase-en,.modal-title,.rule-main strong,.rule-main code,.brand-symbol,.g-example .g-en,.formula-box{font-family:'DM Sans',-apple-system,'Segoe UI',system-ui,Arial,sans-serif}
+
+/* ---------- نظام الأيقونات ---------- */
+.ic{width:18px;height:18px;flex:0 0 auto;display:inline-block;vertical-align:-3px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.ic.fill{fill:currentColor;stroke:none}
+.icon-btn{display:grid;place-items:center;width:32px;height:32px;border:0;background:transparent;border-radius:9px;color:#a8b6b0;transition:.18s;cursor:pointer}
+.icon-btn:hover{background:#f2f6f1;color:#3e6a5c}
+.icon-btn.saved{color:#d78779}
+.icon-btn.saved .ic{fill:currentColor}
+.icon-btn .ic{width:19px;height:19px;stroke-width:1.7}
+
+/* إصلاح الأيقونات داخل العناصر القديمة */
+.category-top .ic{width:19px;height:19px;color:#fff;stroke-width:1.9}
+.cat-arrow .ic,.text-link .ic,.quiz-cta .ic,.load-more .ic,.bottom-cta button .ic{width:15px;height:15px}
+.search-icon .ic{width:18px;height:18px;stroke-width:2}
+.header-fav .ic{width:17px;height:17px}
+.menu-button .ic{width:21px;height:21px}
+.floating-icon .ic{width:16px;height:16px}
+.floating-arrow .ic{width:15px;height:15px}
+.modal-close .ic{width:17px;height:17px;stroke-width:2}
+.round-action .ic{width:18px;height:18px}
+.stat-icon .ic{width:18px;height:18px;stroke-width:1.9}
+.stat-icon.peach .ic{color:#c4713f}
+.stat-icon.mint .ic{color:#3f7a5f}
+.stat-icon.blue .ic{color:#3d6f8f}
+.stat-icon.yellow .ic{color:#b98b2f}
+.empty-emoji .ic{width:28px;height:28px;color:#9fb2a9}
+.bottom-icon .ic{width:17px;height:17px}
+.word-tag .ic{width:11px;height:11px;stroke-width:1.9;opacity:.75;vertical-align:-1px}
+.phrase-tag .ic{width:12px;height:12px;vertical-align:-2px}
+.phrase-audio .ic{width:13px;height:13px;vertical-align:-2px}
+.phrase-more .ic{width:12px;height:12px;vertical-align:-2px}
+.related-list .ic{width:12px;height:12px}
+
+/* ---------- مبدّل اللهجة ---------- */
+.accent-toggle{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid #e4ebe5;border-radius:10px;padding:7px 11px;color:#2c5450;font-size:12px;font-weight:700;transition:.18s;box-shadow:0 2px 8px rgba(29,52,53,.04)}
+.accent-toggle:hover{border-color:#bcd4c6;box-shadow:0 6px 16px rgba(29,52,53,.09);transform:translateY(-1px)}
+.accent-flag{display:inline-grid;place-items:center;min-width:29px;height:21px;border-radius:5px;background:#15383c;color:#fff;font:700 10px 'DM Sans',sans-serif;letter-spacing:.4px}
+html[data-accent="UK"] .accent-flag{background:#8a3b32}
+.accent-label{color:#7c8f89;font-weight:600}
+
+/* أزرار اللهجة داخل النوافذ */
+.accent-pills{display:flex;gap:8px;margin:14px 0 4px;flex-wrap:wrap}
+.accent-pill{display:inline-flex;align-items:center;gap:7px;background:#f5f8f4;border:1px solid #e3ebe3;border-radius:100px;padding:7px 13px;font-size:12px;font-weight:700;color:#3f6459;transition:.18s}
+.accent-pill:hover{background:#e8f1e9;border-color:#c6dccd;transform:translateY(-1px)}
+.accent-pill .ic{width:14px;height:14px}
+.pill-flag{font-size:13px;line-height:1}
+.phrase-actions{display:flex;gap:6px}
+.phrase-audio{border:0;font-family:inherit;cursor:pointer}
+.phrase-audio .ic{width:12px;height:12px}
+
+/* ---------- قسم القواعد ---------- */
+.grammar-section{position:relative}
+.grammar-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:6px;align-items:start}
+.grammar-block{background:#fff;border:1px solid #e9eeea;border-radius:16px;padding:18px 20px}
+.grammar-block-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.grammar-block-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#edf3ee;color:#2f6357;flex:0 0 auto}
+.grammar-block-icon .ic{width:21px;height:21px}
+.grammar-block-head h3{margin:0;font-size:17px;font-weight:700;color:#1d3c3b}
+.grammar-block-head p{margin:2px 0 0;font-size:11px;color:#93a49e;direction:ltr;text-align:right;font-family:'DM Sans',sans-serif}
+.grammar-block-levels{direction:ltr;margin-inline-start:auto;font:700 9.5px 'DM Sans',sans-serif;color:#96a8a1;background:#f4f7f2;border-radius:6px;padding:4px 8px;letter-spacing:.3px;white-space:nowrap}
+.grammar-intro{font-size:12px;line-height:1.75;color:#7b8d87;margin:0 0 11px;padding-bottom:11px;border-bottom:1px solid #f1f4f0}
+.rule-toggle{width:100%;margin-top:9px;background:#f4f7f2;border:1px dashed #dbe6da;border-radius:9px;padding:9px;font-size:11.5px;font-weight:700;color:#4c7565;display:flex;align-items:center;justify-content:center;gap:6px;transition:.18s}
+.rule-toggle:hover{background:#eaf2ea;border-color:#c7dccb}
+.rule-toggle .ic{width:13px;height:13px}
+.rule-list{display:flex;flex-direction:column;gap:7px}
+.rule-card{display:flex;align-items:center;gap:10px;width:100%;background:#fafbf8;border:1px solid #eef2ed;border-radius:11px;padding:8px 11px;text-align:right;transition:.16s;cursor:pointer}
+.rule-card:hover{background:#f2f7f2;border-color:#d3e3d7;transform:translateX(-2px)}
+.rule-level{flex:0 0 auto;display:grid;place-items:center;min-width:31px;height:22px;border-radius:6px;background:#e8f0e9;color:#4b7565;font:700 9.5px 'DM Sans',sans-serif;letter-spacing:.3px}
+.rule-level.big{min-width:44px;height:26px;font-size:11px;background:#edf3ee;color:#39695a}
+.rule-main{min-width:0;flex:1;display:flex;flex-direction:column;gap:0;line-height:1.45}
+.rule-main strong{font:700 13.5px 'DM Sans',sans-serif;color:#1d3c3b;direction:ltr;text-align:right;letter-spacing:-.2px}
+.rule-main small{font-size:11.5px;color:#7e9089}
+.rule-main code{font-family:'DM Sans',monospace;font-size:10px;color:#93a79e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:right;margin-top:1px}
+.rule-arrow{color:#b8c8c0;display:grid;place-items:center;transition:.2s}
+.rule-arrow .ic{width:14px;height:14px;transform:rotate(-90deg)}
+.rule-card:hover .rule-arrow{color:#3f6b5c}
+.grammar-note{display:flex;align-items:flex-start;gap:9px;margin-top:20px;background:#f4f7f1;border:1px dashed #dbe6dc;border-radius:12px;padding:13px 16px;font-size:12.5px;color:#67790f;color:#6b7f70;line-height:1.8}
+.grammar-note .ic{width:16px;height:16px;color:#6f8f76;margin-top:2px}
+
+/* ---------- نافذة القاعدة ---------- */
+.grammar-modal{width:min(620px,100%)}
+.grammar-modal-body{padding:34px 30px 30px}
+.grammar-title-row{align-items:flex-start}
+.grammar-modal .modal-title{font-size:24px;letter-spacing:-.4px}
+.grammar-ar-title{margin:2px 0 0;color:#6d817a;font-size:13.5px;font-weight:600}
+.formula-box{margin:16px 0 6px;background:#15383c;color:#eaf3ea;border-radius:11px;padding:14px 16px;font:600 13px 'DM Sans',monospace;letter-spacing:.2px;line-height:1.7;overflow-x:auto;white-space:nowrap}
+.grammar-usage{font-size:13.5px;line-height:1.95;color:#5f736c;margin:0}
+.grammar-examples{display:flex;flex-direction:column;gap:9px}
+.g-example{background:#f7f9f5;border:1px solid #edf1ea;border-radius:10px;padding:11px 14px}
+.g-example .g-en{font:600 13.5px 'DM Sans',sans-serif;color:#1d3c3b;direction:ltr;text-align:right;margin:0;line-height:1.6}
+.g-example .g-ar{font-size:12.5px;color:#7d9089;margin:4px 0 0;line-height:1.7}
+.grammar-tip{display:flex;gap:9px;margin-top:18px;background:#fdf6ec;border:1px solid #f6e6cf;border-radius:11px;padding:12px 15px;font-size:12.5px;color:#8a6a3c;line-height:1.8}
+.grammar-tip .ic{width:16px;height:16px;color:#c08b45;margin-top:2px;flex:0 0 auto}
+.grammar-tip strong{color:#8a5f24}
+
+@media(max-width:1050px){
+  .grammar-grid{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+  .grammar-block{padding:16px 14px}
+  .grammar-modal-body{padding:28px 18px 24px}
+  .grammar-modal .modal-title{font-size:20px}
+  .rule-main code{font-size:9.5px}
+  .accent-toggle{padding:6px 8px}
+  .accent-label{display:none}
+  .accent-pill{font-size:11px;padding:6px 10px}
+  .phrase-actions{gap:4px}
+  .phrase-audio{padding:5px 8px;font-size:10.5px}
+}
+
+/* --- محاذاة صحيحة: عناصر LTR تُبنى من اليسار --- */
+.hero-search{flex-direction:row}
+.hero-search input{text-align:right}
+.phrase-search{flex-direction:row}
+.phrase-search input{text-align:right}
+.accent-pills{direction:rtl}
+.grammar-tip{text-align:right}
+.grammar-tip .ic{margin-top:3px}

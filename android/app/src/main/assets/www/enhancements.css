@@ -1,0 +1,277 @@
+/* ==========================================================
+   حزمة الترقية — نطق متدرّج + شرح الرموز الصوتية + منتقي
+   ========================================================== */
+
+/* ---------- ١) أزرار السرعة (مبطئ / عادي / مسرّع) ---------- */
+.speed-row{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  margin:10px 0 4px;
+}
+.speed-row .speed-label{
+  font-size:11.5px;color:#7b8a86;display:flex;align-items:center;gap:5px;
+}
+.speed-row .speed-label .ic{width:13px;height:13px}
+.speed-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  border:1px solid #e3e6e0;background:#fff;color:#33504a;
+  border-radius:999px;padding:5px 11px;font-size:11.5px;font-family:inherit;
+  cursor:pointer;transition:.18s ease;line-height:1;
+}
+.speed-btn .ic{width:13px;height:13px}
+.speed-btn:hover{background:#f2f7f3;border-color:#cfdcd2;transform:translateY(-1px)}
+.speed-btn.active{
+  background:#2b5c4e;border-color:#2b5c4e;color:#fff;
+}
+.speed-btn.active .ic{color:#fff}
+.speed-hint{
+  font-size:11px;color:#8b9a95;width:100%;margin-top:-2px;
+}
+
+/* أزرار السرعة المصغّرة على البطاقات */
+.card-speed{
+  display:inline-flex;align-items:center;gap:2px;padding:2px;
+  border-radius:999px;background:#f4f7f4;border:1px solid #e6ebe5;
+}
+.card-speed button{
+  border:0;background:transparent;cursor:pointer;
+  width:22px;height:22px;display:grid;place-items:center;border-radius:999px;
+  color:#5c7069;transition:.16s ease;font-family:inherit;
+}
+.card-speed button .ic{width:12px;height:12px}
+.card-speed button:hover{background:#e3ece4;color:#2b5c4e}
+.card-speed button.active{background:#2b5c4e;color:#fff}
+
+/* ---------- ٢) شرح الرموز الصوتية ---------- */
+.phonetic-block{
+  margin-top:10px;border:1px dashed #dfe6dd;border-radius:14px;
+  background:#fbfcfa;padding:12px 14px;
+}
+.phonetic-block .pr-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:8px;flex-wrap:wrap;
+}
+.phonetic-block .pr-head strong{
+  font-size:12px;color:#2b5c4e;display:flex;align-items:center;gap:6px;
+}
+.phonetic-block .pr-head strong .ic{width:14px;height:14px}
+.phonetic-block .pr-head small{font-size:11px;color:#8b9a95}
+.phonetic-ipa{
+  font-family:'Times New Roman',Georgia,serif;
+  font-size:20px;color:#1d3b34;direction:ltr;text-align:left;
+  letter-spacing:.5px;margin:2px 0 10px;
+}
+.phonetic-ipa .slash{color:#b7c4bd}
+.phonetic-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px;
+}
+.phonetic-chip{
+  display:flex;align-items:center;gap:7px;
+  background:#fff;border:1px solid #e8ece6;border-radius:10px;
+  padding:6px 9px;cursor:pointer;font-family:inherit;text-align:right;
+  transition:.16s ease;
+}
+.phonetic-chip:hover{border-color:#bcd2c4;background:#f4f9f5;transform:translateY(-1px)}
+.phonetic-chip .sym{
+  font-family:'Times New Roman',Georgia,serif;font-size:15px;color:#2b5c4e;
+  direction:ltr;min-width:26px;text-align:center;flex-shrink:0;
+}
+.phonetic-chip .spell{
+  font-size:10.5px;color:#6d7f79;line-height:1.35;
+}
+.phonetic-note{
+  margin-top:9px;font-size:11px;color:#8b9a95;line-height:1.6;
+  border-top:1px solid #eef1ec;padding-top:8px;
+}
+.phonetic-legend{margin-top:8px}
+.phonetic-legend summary{
+  cursor:pointer;font-size:11.5px;color:#2b5c4e;list-style:none;
+  display:flex;align-items:center;gap:5px;
+}
+.phonetic-legend summary::-webkit-details-marker{display:none}
+.phonetic-legend[open] summary{margin-bottom:8px}
+
+/* بطاقة مصغّرة للشرح داخل التوست/المودال */
+.ipa-inline{
+  display:inline-flex;align-items:center;gap:5px;
+  cursor:pointer;border:0;background:transparent;padding:0;font-family:inherit;
+  font-size:inherit;color:inherit;
+}
+.ipa-inline:hover{color:#2b5c4e;text-decoration:underline dotted}
+
+/* ---------- ٣) منتقي المجالات (قائمة منسدلة احترافية + بحث) ---------- */
+.cat-picker{position:relative;display:inline-flex;min-width:270px}
+.cat-picker-trigger{
+  display:flex;align-items:center;gap:9px;width:100%;
+  background:#fff;border:1px solid #e3e6e0;border-radius:12px;
+  padding:9px 12px;font-family:inherit;font-size:13px;color:#33504a;
+  cursor:pointer;transition:.18s ease;text-align:right;
+}
+.cat-picker-trigger:hover{border-color:#cfdcd2;box-shadow:0 4px 14px rgba(43,92,78,.07)}
+.cat-picker-trigger .cp-label{font-size:11px;color:#8b9a95;flex-shrink:0}
+.cat-picker-trigger .cp-value{
+  flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.cat-picker-trigger .cp-count{
+  font-size:11px;color:#2b5c4e;background:#eef5ef;border-radius:999px;
+  padding:3px 9px;flex-shrink:0;font-weight:700;min-width:32px;text-align:center;
+}
+.cat-picker-trigger .ic{width:14px;height:14px;color:#7b8a86;flex-shrink:0}
+.cat-picker-trigger[aria-expanded="true"] .select-chevron{transform:rotate(180deg)}
+
+.cat-picker-panel{
+  position:absolute;top:calc(100% + 8px);right:0;width:100%;min-width:0;
+  max-width:420px;background:#fff;border:1px solid #e6ebe5;border-radius:16px;
+  box-shadow:0 18px 44px rgba(24,54,45,.16);z-index:120;
+  padding:10px;display:none;
+}
+@media (max-width:420px){
+  .cat-picker-panel{max-width:calc(100vw - 24px)}
+}
+.cat-picker-panel.open{display:block;animation:cpIn .18s ease}
+@keyframes cpIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+.cp-search{
+  display:flex;align-items:center;gap:7px;background:#f7f9f6;
+  border:1px solid #e8ece6;border-radius:10px;padding:7px 10px;margin-bottom:8px;
+}
+.cp-search .ic{width:14px;height:14px;color:#8b9a95;flex-shrink:0}
+.cp-search input{
+  border:0;background:transparent;outline:none;flex:1;font-family:inherit;
+  font-size:12.5px;color:#33504a;
+}
+.cp-list{max-height:290px;overflow-y:auto;padding-left:2px}
+.cp-list::-webkit-scrollbar{width:6px}
+.cp-list::-webkit-scrollbar-thumb{background:#dbe3d9;border-radius:99px}
+.cp-item{
+  display:flex;align-items:center;gap:8px;width:100%;
+  border:0;background:transparent;border-radius:9px;padding:7px 9px;
+  font-family:inherit;font-size:12.5px;color:#3b4f4a;cursor:pointer;text-align:right;
+  transition:.13s ease;
+}
+.cp-item:hover{background:#f2f7f3}
+.cp-item.active{background:#e8f1e9;color:#1f4a3d;font-weight:700}
+.cp-item .cp-ico{
+  width:24px;height:24px;display:grid;place-items:center;border-radius:7px;
+  background:#f4f7f4;flex-shrink:0;
+}
+.cp-item .cp-ico .ic{width:13px;height:13px;color:#5c7069}
+.cp-item.active .cp-ico{background:#d7e7da}
+.cp-item .cp-name{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cp-item .cp-num{font-size:10.5px;color:#8b9a95;flex-shrink:0}
+.cp-empty{padding:18px;text-align:center;font-size:12px;color:#8b9a95}
+.cp-group-label{
+  font-size:10px;color:#a3b0aa;padding:8px 9px 4px;letter-spacing:.3px;
+}
+.cp-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border-top:1px solid #eef1ec;margin-top:8px;padding-top:8px;flex-wrap:nowrap;
+}
+.cp-foot .cp-total{font-size:10.5px;color:#8b9a95;line-height:1.5;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cp-foot button{
+  border:0;background:#2b5c4e;color:#fff;border-radius:8px;padding:6px 12px;
+  font-family:inherit;font-size:11px;cursor:pointer;white-space:nowrap;flex-shrink:0;
+}
+.cp-foot button:hover{background:#24503f}
+
+@media(max-width:720px){
+  .categories-section .section-heading{
+    flex-direction:column;align-items:stretch;gap:12px;
+  }
+  .categories-section .section-heading .cat-picker{margin-top:2px}
+  .cat-picker{min-width:0;width:100%}
+  .cat-picker-trigger{padding:11px 13px;font-size:13.5px}
+  .cat-picker-panel{
+    min-width:0;width:100%;max-width:none;left:0;right:0;
+    max-height:70vh;
+  }
+  .cp-list{max-height:46vh}
+  .phonetic-grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+}
+
+/* ---------- ٤) أزرار نطق الجمل (أمثلة/تعبيرات/قواعد) ---------- */
+.sentence-audio{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  margin-top:9px;padding-top:9px;border-top:1px dashed #e6ebe5;
+}
+.sa-label{
+  display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#8b9a95;
+}
+.sa-label .ic{width:13px;height:13px}
+.sa-btns{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
+.sa-btn{
+  display:inline-flex;align-items:center;gap:4px;
+  border:1px solid #e3e6e0;background:#fff;border-radius:999px;
+  padding:5px 9px;font-family:inherit;font-size:11.5px;color:#33504a;
+  cursor:pointer;transition:.16s ease;line-height:1;
+}
+.sa-btn .ic{width:13px;height:13px}
+.sa-btn .sa-flag{font-size:11px}
+.sa-btn:hover{background:#eef6f0;border-color:#bcd2c4;transform:translateY(-1px)}
+.sa-btn:active,.mini-speak:active{transform:scale(.94)}
+.sa-divider{width:1px;height:16px;background:#e6ebe5;margin:0 2px}
+.sa-slow{color:#3d6b8f;border-color:#dde8f0;background:#f6fafd}
+.sa-slow:hover{background:#eaf4fb}
+.sa-fast{color:#8a5a2b;border-color:#f0e4d5;background:#fdf9f4}
+.sa-fast:hover{background:#fbf1e6}
+.sa-btn.speaking{background:#2b5c4e;border-color:#2b5c4e;color:#fff}
+.sa-btn.speaking .ic{color:#fff}
+
+/* أزرار مصغّرة على بطاقة الكلمة */
+.word-card-audio{
+  display:flex;align-items:center;gap:4px;margin-top:8px;
+  padding-top:7px;border-top:1px solid #f1f4ef;
+}
+.mini-speak{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:26px;height:24px;border:1px solid #e8ece6;border-radius:7px;
+  background:#fbfcfa;color:#6d7f79;cursor:pointer;transition:.15s ease;
+}
+.mini-speak .ic{width:13px;height:13px}
+.mini-speak:hover{background:#eaf3ec;color:#2b5c4e;border-color:#cfdcd2}
+.mini-speak.speaking{background:#2b5c4e;color:#fff;border-color:#2b5c4e}
+
+/* ---------- ٥) ملاحظات القواعد ---------- */
+.grammar-notes{margin-top:10px;border:1px dashed #e2e8df;border-radius:12px;background:#fbfcfa;padding:10px 12px}
+.grammar-notes summary{
+  cursor:pointer;font-size:11.5px;color:#2b5c4e;list-style:none;
+  display:flex;align-items:center;gap:6px;font-weight:700;
+}
+.grammar-notes summary::-webkit-details-marker{display:none}
+.grammar-notes summary .ic{width:13px;height:13px}
+.grammar-notes[open] summary{margin-bottom:8px}
+.grammar-notes ul{margin:0;padding-inline-start:16px;display:grid;gap:6px}
+.grammar-notes li{font-size:11.5px;line-height:1.7;color:#4c615b}
+.grammar-notes-list{
+  margin:0;padding-inline-start:18px;display:grid;gap:8px;
+}
+.grammar-notes-list li{
+  font-size:12.5px;line-height:1.8;color:#3b4f4a;
+  background:#fbfcfa;border:1px solid #eef1ec;border-radius:10px;padding:8px 11px;
+}
+.modal-speed{margin:14px 0 6px}
+
+/* ترتيب بطاقة الكلمة داخل شبكة RTL */
+.word-card{direction:rtl}
+.word-card .word-card-bottom,.word-card-audio{justify-content:flex-start}
+.word-card-audio .mini-speak{font-size:0}
+
+/* كلمة اليوم في الواجهة: قابلة للنطق */
+.floating-word{cursor:pointer}
+.floating-word:hover .floating-icon{transform:scale(1.06)}
+.floating-word .fw-listen{
+  position:absolute;inset-inline-start:-8px;bottom:-8px;
+  display:flex;gap:3px;background:#fff;border:1px solid #e8ece6;
+  border-radius:999px;padding:3px 5px;box-shadow:0 6px 16px rgba(24,54,45,.12);
+}
+.floating-word .fw-listen span{font-size:11px;line-height:1}
+
+/* أيقونة داخل رابط التنقل */
+.nav-link{display:inline-flex;align-items:center;gap:5px}
+.nav-link .nav-ic{width:14px;height:14px;opacity:.85}
+.nav-link.active .nav-ic{opacity:1}
+@media(max-width:900px){
+  .main-nav .nav-link .nav-ic{width:13px;height:13px}
+}
+
+/* ---------- منع أي تمرير أفقي ناتج عن العناصر الزخرفية ---------- */
+html,body{overflow-x:clip}

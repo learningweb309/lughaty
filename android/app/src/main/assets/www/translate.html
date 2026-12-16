@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-accent="US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f8f7f3" />
+  <title>الترجمة الاحترافية | لُغتي</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="expressions.css" />
+  <link rel="stylesheet" href="grammar.css" />
+  <link rel="stylesheet" href="enhancements.css" />
+  <link rel="stylesheet" href="brand.css" />
+  <link rel="stylesheet" href="translate.css" />
+</head>
+<body class="tr-page">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="لُغتي - الرئيسية"><span class="brand-symbol">L<span>.</span></span><span class="brand-name">لُغتي<span class="brand-sub">قاموسك الأقرب إليك</span></span></a>
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="index.html" class="nav-link" data-nav="home">الرئيسية</a>
+        <a href="translate.html" class="nav-link active" data-nav="translate"><svg class="ic nav-ic" aria-hidden="true"><use href="#ic-translate"></use></svg> ترجمة</a>
+        <a href="categories.html" class="nav-link" data-nav="categories">المجالات</a>
+        <a href="words.html" class="nav-link" data-nav="words">الكلمات</a>
+        <a href="verbs.html" class="nav-link" data-nav="verbs">الأفعال</a>
+        <a href="expressions.html" class="nav-link" data-nav="expressions">التعبيرات</a>
+        <a href="grammar.html" class="nav-link" data-nav="grammar">القواعد</a>
+<a href="speech.html" class="nav-link" data-nav="speech">تدريب النطق</a>
+        <a href="saved.html" class="nav-link" data-nav="saved">مكتبتي</a>
+      </nav>
+      <div class="header-actions">
+        <button class="accent-toggle" id="accentToggle" aria-label="تبديل اللهجة" title="اللهجة">
+          <span class="accent-flag" data-accent-flag>US</span>
+          <span class="accent-label">اللهجة</span>
+        </button>
+        <button class="header-fav" id="headerFav" aria-label="المحفوظات">
+          <svg class="ic" aria-hidden="true"><use href="#ic-heart"></use></svg>
+          <span>المحفوظات</span><span class="fav-count" id="favCount">٠</span>
+        </button>
+        <button class="menu-button" id="menuButton" aria-label="فتح القائمة"><svg class="ic" aria-hidden="true"><use href="#ic-menu"></use></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container tr-main">
+    <!-- رأس الصفحة -->
+    <section class="tr-hero">
+      <div class="tr-hero-copy">
+        <span class="tr-kicker"><span class="mini-line"></span> ترجمة بالمعنى، لا بالكلمة</span>
+        <h1>ترجمة <em>احترافية<span class="period">.</span></em></h1>
+        <p>ترجمة بلا حدود لأي جملة تكتبها، في عشر لغات، بصياغة طبيعية كما يقولها أهل اللغة — مع نطق فوري واختيار أسلوب الترجمة.</p>
+      </div>
+      <div class="tr-hero-stats">
+        <div><strong>١٠</strong><span>لغات</span></div>
+        <div><strong>∞</strong><span>أي جملة</span></div>
+        <div><strong>٢</strong><span>لهجتان للنطق</span></div>
+      </div>
+    </section>
+
+    <!-- بطاقة الترجمة -->
+    <section class="tr-card" aria-label="أداة الترجمة">
+      <!-- اختيار اللغات -->
+      <div class="tr-langbar">
+        <div class="tr-lang-pick">
+          <span class="tr-lang-label">من</span>
+          <div class="tr-select" id="fromSelect" role="combobox" aria-expanded="false" tabindex="0">
+            <span class="tr-select-value" id="fromValue"><b class="tr-badge">AR</b> العربية</span>
+            <svg class="ic" aria-hidden="true"><use href="#ic-chevron-down"></use></svg>
+          </div>
+          <div class="tr-menu" id="fromMenu" role="listbox" aria-label="اختر لغة المصدر"></div>
+        </div>
+
+        <button class="tr-swap" id="swapLangs" aria-label="تبديل اللغتين" title="تبديل اللغتين">
+          <svg class="ic" aria-hidden="true"><use href="#ic-swap"></use></svg>
+        </button>
+
+        <div class="tr-lang-pick">
+          <span class="tr-lang-label">إلى</span>
+          <div class="tr-select" id="toSelect" role="combobox" aria-expanded="false" tabindex="0">
+            <span class="tr-select-value" id="toValue"><b class="tr-badge">EN</b> الإنجليزية</span>
+            <svg class="ic" aria-hidden="true"><use href="#ic-chevron-down"></use></svg>
+          </div>
+          <div class="tr-menu" id="toMenu" role="listbox" aria-label="اختر لغة الهدف"></div>
+        </div>
+      </div>
+
+      <!-- لوحتا النص -->
+      <div class="tr-panels">
+        <div class="tr-panel">
+          <div class="tr-panel-head">
+            <span class="tr-panel-title" id="fromTitle">العربية</span>
+            <div class="tr-panel-tools">
+              <button class="tr-tool tr-mic" id="micBtn" title="تحدّث ليُكتب الكلام" aria-label="الإدخال الصوتي">
+                <svg class="ic" aria-hidden="true"><use href="#ic-mic"></use></svg>
+              </button>
+              <button class="tr-tool" id="clearText" title="تفريغ" aria-label="تفريغ"><svg class="ic" aria-hidden="true"><use href="#ic-close"></use></svg></button>
+              <button class="tr-tool" id="pasteText" title="لصق" aria-label="لصق"><svg class="ic" aria-hidden="true"><use href="#ic-paste"></use></svg></button>
+            </div>
+          </div>
+          <textarea id="trInput" dir="rtl" placeholder="اكتب أو الصق النص هنا…" aria-label="النص المصدر" spellcheck="false"></textarea>
+          <div class="tr-mic-bar" id="micBar" hidden>
+            <span class="tr-mic-dot"></span>
+            <span class="tr-mic-text" id="micText">أستمع إليك… تحدّث الآن</span>
+            <button class="tr-mic-stop" id="micStop">إيقاف</button>
+          </div>
+          <div class="tr-panel-foot">
+            <span id="inputCount">٠ حرفاً</span>
+            <span class="tr-hint">اضغط المايك للحديث · Ctrl + Enter للترجمة</span>
+          </div>
+        </div>
+
+        <div class="tr-panel tr-panel-out">
+          <div class="tr-panel-head">
+            <span class="tr-panel-title" id="toTitle">الإنجليزية</span>
+            <div class="tr-panel-tools">
+              <button class="tr-tool" id="speakOut" title="نطق الترجمة" aria-label="نطق الترجمة"><svg class="ic" aria-hidden="true"><use href="#ic-speaker"></use></svg></button>
+              <button class="tr-tool" id="copyOut" title="نسخ" aria-label="نسخ"><svg class="ic" aria-hidden="true"><use href="#ic-copy"></use></svg></button>
+              <button class="tr-tool" id="saveOut" title="حفظ" aria-label="حفظ الترجمة"><svg class="ic" aria-hidden="true"><use href="#ic-heart"></use></svg></button>
+            </div>
+          </div>
+          <div id="trOutput" class="tr-output" aria-live="polite">
+            <p class="tr-placeholder">ستظهر الترجمة هنا فوراً…</p>
+          </div>
+          <div class="tr-panel-foot">
+            <span id="outBadge" class="tr-out-badge"></span>
+            <div class="tr-speeds" id="outSpeeds">
+              <button data-out-rate="slow" title="نطق مبطّئ"><svg class="ic" aria-hidden="true"><use href="#ic-turtle"></use></svg> مبطئ</button>
+              <button data-out-rate="normal" class="active" title="نطق عادي"><svg class="ic" aria-hidden="true"><use href="#ic-speaker"></use></svg> عادي</button>
+              <button data-out-rate="fast" title="نطق مسرّع"><svg class="ic" aria-hidden="true"><use href="#ic-rabbit"></use></svg> مسرّع</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tr-actions">
+        <button class="tr-go" id="translateBtn">ترجم <svg class="ic" aria-hidden="true"><use href="#ic-translate"></use></svg></button>
+        <span class="tr-note" id="trNote"></span>
+      </div>
+    </section>
+
+
+    <!-- السجل -->
+    <section class="tr-history">
+      <div class="tr-section-head row">
+        <h2>آخر الترجمات</h2>
+        <button class="tr-clear-history" id="clearHistory">مسح السجل</button>
+      </div>
+      <div class="tr-history-list" id="historyList"></div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="container footer-inner"><a href="index.html" class="footer-brand"><span class="brand-symbol">L<span>.</span></span><span>لُغتي</span></a><p>مساحة صغيرة لكلمات تأخذك بعيداً.</p><span class="footer-note">صُنع بحب للتعلّم &nbsp; · &nbsp; ٢٠٢٦</span></div></footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="icons.js"></script>
+  <script src="data-translate.js"></script>
+  <script src="translate-cloud.js"></script>
+  <script src="data-senses.js"></script>
+  <script src="speech.js"></script>
+  <script src="translate.js"></script>
+</body>
+</html>
