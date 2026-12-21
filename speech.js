@@ -20,14 +20,10 @@
     return cachedVoices;
   }
   function normalizeTag(tag) { return String(tag || 'en-US').replace('_', '-').toLowerCase(); }
+  // Respect the accent explicitly requested by the clicked control. The saved
+  // default is selected by the caller only when no per-item choice was made.
   function preferredTag(langTag) {
-    let tag = langTag || 'en-US';
-    if (normalizeTag(tag).startsWith('en-')) {
-      const pref = (() => { try { return localStorage.getItem('lughaty-accent'); } catch (_) { return ''; } })();
-      if (pref === 'UK') tag = 'en-GB';
-      else if (pref === 'US') tag = 'en-US';
-    }
-    return tag;
+    return langTag || 'en-US';
   }
   function waitForVoices(maxMs) {
     const voices = refresh();

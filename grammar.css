@@ -94,8 +94,8 @@ html[data-accent="UK"] .accent-flag{background:#8a3b32}
 .grammar-usage{font-size:13.5px;line-height:1.95;color:#5f736c;margin:0}
 .grammar-examples{display:flex;flex-direction:column;gap:9px}
 .g-example{background:#f7f9f5;border:1px solid #edf1ea;border-radius:10px;padding:11px 14px}
-.g-example .g-en{font:600 13.5px 'DM Sans',sans-serif;color:#1d3c3b;direction:ltr;text-align:right;margin:0;line-height:1.6}
-.g-example .g-ar{font-size:12.5px;color:#7d9089;margin:4px 0 0;line-height:1.7}
+.g-example .g-en{font:600 13.5px 'DM Sans',sans-serif;color:#1d3c3b;direction:ltr;text-align:left;margin:0;line-height:1.7;unicode-bidi:isolate}
+.g-example .g-ar{font-size:12.5px;color:#526b62;margin:5px 0 0;line-height:1.85;direction:rtl;text-align:right;unicode-bidi:isolate}
 .grammar-tip{display:flex;gap:9px;margin-top:18px;background:#fdf6ec;border:1px solid #f6e6cf;border-radius:11px;padding:12px 15px;font-size:12.5px;color:#8a6a3c;line-height:1.8}
 .grammar-tip .ic{width:16px;height:16px;color:#c08b45;margin-top:2px;flex:0 0 auto}
 .grammar-tip strong{color:#8a5f24}

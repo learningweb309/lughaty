@@ -43,7 +43,7 @@ function boot(){
   }
   (typeof allWords !== 'undefined' ? allWords : []).forEach(w => push({
     en: w.en, ar: w.ar, kind: 'w', ex: w.example || '', exAr: w.exampleAr || '',
-    emoji: w.emoji || '📘', cat: (w.category && w.category.ar) || '', sub: w.pron || '', rawId: w.id
+    emoji: w.emoji || '📘', cat: (w.category && w.category.ar) || '', sub: '', rawId: w.id
   }));
   (typeof verbsData !== 'undefined' ? Object.values(verbsData).flatMap(b => b.items) : []).forEach(v => push({
     en: v.v, ar: v.ar, kind: 'v', ex: '', exAr: '', emoji: '🏃',

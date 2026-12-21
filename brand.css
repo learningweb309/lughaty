@@ -112,12 +112,11 @@ body{
 @keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -9px}}
 
 /* إلغاء أي تظليل أصفر يضيفه أي إضافة/مترجم داخل النصوص */
-.floating-translation,.word-phonetic,.modal-pron,.example-en,.phrase-en,.g-en,.story-sentence,.sa-label{
+.floating-translation,.word-phonetic,.example-en,.phrase-en,.g-en,.story-sentence,.sa-label{
   background:none !important;background-color:transparent !important;
   text-decoration:none !important;box-shadow:none !important;
   -webkit-text-fill-color:currentColor;
 }
-.floating-translation *,.word-phonetic *,.modal-pron *,.phrase-en *,.example-en *{
   background:none !important;text-decoration:none !important;
 }
 
@@ -579,10 +578,6 @@ body{
 @media(max-width:520px){ .sa-btn .sa-word{display:none} }
 
 /* النطق بجانب الكلمة نفسها (كما كان) */
-.modal-title .modal-pron{
-  display:block;font:500 13px/1.5 var(--font-en,'Inter',sans-serif);
-  color:#8B9A93;letter-spacing:.4px;margin-top:2px;direction:ltr;text-align:right;
-}
 .modal-title-main{flex-direction:column;align-items:flex-end;gap:0}
 
 /* ---------------- لوحة كلمة اليوم ---------------- */
@@ -1968,3 +1963,160 @@ html.dark-mode .sense-more summary{color:#8ed0b3}
 .dcard-title .sense-more{font-size:11px}
 .sense-context{display:block;margin-top:3px;color:#8a9a93;font-size:10px;font-weight:600}
 html.dark-mode .sense-context{color:#95aaa0}
+
+/* أيقونات واضحة على الخلفيات الداكنة + قائمة موحدة لكل أقسام الموقع */
+html.dark-mode .ic{color:inherit;opacity:1}
+html.dark-mode button .ic,html.dark-mode a .ic{filter:none}
+html.dark-mode .icon-btn,html.dark-mode .modal-close,html.dark-mode .round-action,
+html.dark-mode .filter-btn,html.dark-mode .phrase-audio,html.dark-mode .normal-speed,
+html.dark-mode .card-speed button,html.dark-mode .pron-dot{color:#d3e5da}
+html.dark-mode .category-card .ic,html.dark-mode .bottom-cta .ic{color:inherit}
+html.dark-mode .g-example{background:#1b2a23;border-color:#2d4035}
+html.dark-mode .g-example .g-en{color:#e4eee8}
+html.dark-mode .g-example .g-ar{color:#b9cec1}
+html.dark-mode .grammar-tip,html.dark-mode .grammar-note{color:#bfd0c5}
+.word-card-audio .word-accent-audio{font-size:10px;min-width:62px;padding:4px 6px;display:inline-flex;align-items:center;justify-content:center;gap:3px;white-space:nowrap}
+.word-card-audio .word-accent-audio .ic{width:12px;height:12px}
+.menu-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:0 10px;border:1px solid #cbd9cf;border-radius:11px;background:#fff;color:#204a40;font-size:12px;font-weight:800;box-shadow:0 3px 10px rgba(20,50,40,.08)}
+.menu-button .ic{color:currentColor}
+.menu-button-label{font-size:12px}
+@media(min-width:721px){.main-nav{gap:clamp(10px,1.6vw,22px)}.nav-link{font-size:clamp(11px,1vw,14px)}}
+@media(max-width:720px){
+  .menu-button{display:inline-flex;background:linear-gradient(135deg,#214b40,#2b6655);color:#fff;border-color:#214b40;padding:0 11px;box-shadow:0 5px 14px rgba(22,60,47,.22)}
+  html.dark-mode .menu-button{background:#284d3b;border-color:#4a715a;color:#f1f7f2}
+  .main-nav.open{z-index:50;border:1px solid rgba(30,70,55,.12);border-radius:0 0 14px 14px}
+  .word-card-audio .word-accent-audio{min-width:50px;padding:3px 4px;font-size:9px}
+}
+.menu-button{display:none}
+@media(max-width:720px){.menu-button{display:inline-flex}}
+.formula-ar{font-size:12px;line-height:1.8;color:#596f64}
+.grammar-formula{margin-top:6px}
+.rule-main .grammar-formula code{margin-top:1px}
+html.dark-mode .formula-ar{color:#c0d3c6}
+/* قوائم مجالات الأفعال والقواعد */
+.section-select-wrap{display:grid;gap:7px;min-width:min(100%,340px);max-width:440px;color:var(--muted,#65766a);font-size:12px;font-weight:700}
+.section-select-wrap select{width:100%;min-height:46px;padding:10px 42px 10px 14px;border:1px solid var(--border,#dce5dc);border-radius:12px;background-color:var(--surface,#fff);color:var(--text,#26352b);font:inherit;font-size:14px;cursor:pointer;box-shadow:0 2px 8px rgba(31,62,43,.04)}
+.section-select-wrap select:focus{outline:3px solid rgba(72,137,97,.18);border-color:#6b9d7a}
+.verbs-toolbar .verb-chips,.grammar-toolbar .category-chips{display:flex;align-items:end;flex:1;min-width:240px}
+.grammar-toolbar .filter-btn{align-self:end}
+html.dark-mode .section-select-wrap select{background-color:#19251e;color:#e0ece4;border-color:#3a4b3e}
+@media(max-width:650px){.section-select-wrap{max-width:none;width:100%}.grammar-toolbar{align-items:stretch;flex-wrap:wrap}.verbs-toolbar{align-items:stretch;flex-wrap:wrap}.grammar-toolbar .filter-btn{width:100%;justify-content:center}}
+
+/* توحيد القوائم الأصلية المتبقية: التفضيلات والإعدادات */
+.set-select{
+  appearance:none;-webkit-appearance:none;min-height:40px;min-width:132px;padding:8px 12px 8px 36px;
+  border:1px solid #d9e3da;border-radius:10px;
+  background-color:#fff;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23758a7b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:left 11px center;color:#254333;
+  box-shadow:0 1px 3px rgba(26,58,39,.035);transition:border-color .16s,box-shadow .16s,background-color .16s
+}
+.set-select:hover{border-color:#b9cdbb;background-color:#fbfdfb}
+.set-select:focus-visible{outline:0;border-color:#73977a;box-shadow:0 0 0 3px rgba(104,147,111,.14)}
+html.dark-mode .set-select{background-color:#1e2c26;border-color:#3c5144;color:#dce8e1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23b7cabb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
+@media(max-width:520px){.set-select{min-width:120px;max-width:48vw}}
+
+/* Fix: keep the accent selector from shrinking into adjacent header controls on narrow screens. */
+@media(max-width:720px){
+  .header-inner{gap:6px}
+  .header-actions{display:flex;align-items:center;gap:5px;flex:0 0 auto;min-width:max-content}
+  .header-actions #settingsBtn{display:none}
+  .header-actions>.accent-toggle{display:inline-flex;align-items:center;justify-content:center;gap:0;width:38px;min-width:38px;height:38px;padding:0;flex:0 0 38px;white-space:nowrap;overflow:hidden}
+  .header-actions>.accent-toggle .accent-flag{display:inline-grid;width:29px;min-width:29px;flex:0 0 29px;height:21px}
+  .header-actions>.accent-toggle .accent-label{display:none!important}
+  .header-actions>.header-fav,.header-actions>.header-icon-btn,.header-actions>.quick-wrap,.header-actions>.menu-button{flex:0 0 auto}
+}
+@media(max-width:390px){
+  .header-inner{gap:4px}
+  .header-actions{gap:3px}
+  .header-actions>.menu-button{padding-inline:7px;gap:4px}
+}
+@media(max-width:340px){
+  .header-actions>.menu-button .menu-button-label{display:none}
+  .header-actions>.menu-button{width:38px;padding:0}
+}
+/* Search and responsive header refinement — layered after brand.css */
+.hero-search-wrap{isolation:isolate}
+.hero-search{position:relative;border:1px solid rgba(255,255,255,.44)}
+.hero-search input:focus-visible{outline:0}
+.search-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+.search-button:hover{transform:translateY(-1px);filter:saturate(1.08);box-shadow:0 6px 16px rgba(225,162,104,.25)}
+.search-button:focus-visible,.suggestion:focus-visible,.suggestion-more:focus-visible{outline:3px solid #e1a268;outline-offset:2px}
+.search-suggestions{top:calc(100% + 10px);padding:8px;border:1px solid rgba(14,46,44,.09);border-radius:16px;box-shadow:0 22px 55px rgba(5,28,29,.28);max-height:min(62vh,470px);overflow:auto;overscroll-behavior:contain}
+.suggestion-heading{display:flex;align-items:center;justify-content:space-between;padding:9px 12px 7px;color:#23453f;font-size:12px;font-weight:800}
+.suggestion-heading small{font-size:10px;color:#85958e;font-weight:600}
+.suggestion{min-height:54px;padding:9px 12px;border-radius:11px;gap:11px;border-bottom:1px solid #f0f2ed;transition:background .16s,transform .16s}
+.suggestion:last-of-type{border-bottom:0}
+.suggestion:hover,.suggestion:focus-visible{background:#f3f7f2;transform:translateX(-2px)}
+.suggestion-emoji{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border:1px solid #e7eee7;border-radius:10px;background:#f7f9f5;color:#477464;font-size:16px}
+.suggestion-emoji .ic{width:17px;height:17px}
+.suggestion-copy{display:flex;flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:2px}
+.suggestion-copy strong{max-width:100%;color:#173a38;font-size:14px;line-height:1.35;text-align:left;overflow-wrap:anywhere}
+.suggestion-copy small{max-width:100%;color:#768a80;font-size:11px;line-height:1.45;text-align:right}
+.suggestion-kind{flex:0 0 auto;border-radius:99px;padding:4px 8px;background:#edf4ed;color:#597565;font-size:10px;font-weight:700}
+.suggestion-more{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:5px;padding:11px 12px;border:0;border-radius:10px;background:#f8f6ef;color:#36594f;text-align:right;font-size:12px;font-weight:800;cursor:pointer}
+.suggestion-more:hover{background:#f2eadc;color:#163c38}
+.suggestion-more span{font-size:18px;color:#c28357}
+.suggestion-empty{display:flex;align-items:center;gap:12px;padding:18px 12px;color:#31534b}
+.suggestion-empty>span{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#f2f5ef;font-size:23px}
+.suggestion-empty div{display:grid;gap:3px}
+.suggestion-empty strong{font-size:12px}
+.suggestion-empty small{color:#819187;font-size:11px}
+/* Compact navigation only when the full desktop menu no longer fits. */
+@media(max-width:1320px){
+  .header-inner{gap:10px}
+  .brand{flex:0 0 auto}
+  .brand-sub{display:none}
+  .main-nav{display:none;position:absolute;top:calc(100% + 1px);left:16px;right:16px;z-index:60;max-height:min(70vh,560px);overflow:auto}
+  .main-nav.open{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 10px;padding:14px}
+  .menu-button{display:inline-flex;align-items:center;justify-content:center;min-width:38px;min-height:38px;padding:0 10px;white-space:nowrap}
+  .header-actions{display:flex;align-items:center;gap:7px;flex:0 0 auto}
+  .header-actions>.accent-toggle{flex:0 0 auto}
+  .header-actions>.header-fav{flex:0 0 auto}
+  .header-actions #settingsBtn{display:none}
+  .header-actions>.quick-wrap{flex:0 0 auto}
+  .header-actions #quickBtn{width:38px;height:38px}
+}
+@media(max-width:720px){
+  .main-nav.open{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .header-actions{gap:5px}
+  .header-actions>.header-fav{width:38px;height:38px;padding:0;justify-content:center}
+  .header-actions>.header-fav>span:not(.fav-count){display:none}
+  .header-actions>.header-fav .fav-count{display:none}
+  .header-actions>.accent-toggle{width:38px;min-width:38px;height:38px}
+  .header-actions>.quick-wrap #quickBtn{width:36px;height:36px}
+  .hero-search{gap:7px;padding-inline:9px}
+  .hero-search .search-icon{margin-right:2px}
+  .search-suggestions{top:calc(100% + 8px);max-height:58vh;padding:6px}
+  .suggestion{min-height:50px;padding:8px}
+}
+@media(min-width:1321px){
+  /* In wide desktop headers, the nav already contains “My Library”; avoid duplicating it in the action cluster. */
+  .header-actions #settingsBtn,.header-actions #headerFav{display:none}
+}
+@media(max-width:380px){
+  .header-inner{gap:5px}
+  .brand{gap:6px}
+  .brand-name{font-size:17px}
+  .brand-symbol{width:35px;height:35px}
+  .header-actions{gap:3px}
+  .menu-button{padding:0 7px}
+  .menu-button-label{font-size:11px}
+  .header-actions>.quick-wrap #quickBtn{width:34px;height:34px}
+  .suggestion-kind{font-size:9px;padding:3px 6px}
+}
+html.dark-mode .search-suggestions{background:#182a24;border-color:#33483a}
+html.dark-mode .suggestion-heading,html.dark-mode .suggestion-copy strong{color:#e3eee5}
+html.dark-mode .suggestion-heading small,html.dark-mode .suggestion-copy small{color:#a8bcb0}
+html.dark-mode .suggestion{border-bottom-color:#293b32}
+html.dark-mode .suggestion:hover,html.dark-mode .suggestion:focus-visible{background:#23382e}
+html.dark-mode .suggestion-emoji,html.dark-mode .suggestion-empty>span{background:#20352a;border-color:#354b3a;color:#c2ddc7}
+html.dark-mode .suggestion-kind{background:#293f32;color:#cae0cc}
+html.dark-mode .suggestion-more{background:#27372e;color:#e0e9dc}
+html.dark-mode .suggestion-empty{color:#e0ebdf}
+@media(prefers-reduced-motion:reduce){.search-button,.suggestion{transition:none}}
+@media(min-width:540px) and (max-width:720px){
+  .header-actions>.header-fav{width:auto;height:38px;padding:0 10px;gap:7px}
+  .header-actions>.header-fav>span:not(.fav-count){display:inline!important;font-size:11px}
+  .header-actions>.header-fav .fav-count{display:inline-grid!important}
+}

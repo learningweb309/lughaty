@@ -15,7 +15,7 @@
     to:   localStorage.getItem('lughaty-tr-to')   || 'en',
     topic: 'greet',
     lastResult: null,
-    outRate: 'normal'
+    outRate: (()=>{try{const s=JSON.parse(localStorage.getItem('lughaty-settings')||'{}');return ['slow','normal','fast'].includes(s.speed)?s.speed:'normal'}catch(_){return 'normal'}})()
   };
 
   const SPEEDS = { slow:.35, normal:.95, fast:1.35 };
@@ -29,7 +29,30 @@
     el.textContent = msg;
     el.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+  }
+
+  // Clipboard API works on secure origins; execCommand is a fallback for older browsers.
+  async function copyToClipboard(text){
+    if(navigator.clipboard && window.isSecureContext){
+      try{ await navigator.clipboard.writeText(text); return true; }catch(_){ /* try legacy path */ }
+    }
+    const helper = document.createElement('textarea');
+    helper.value = text; helper.setAttribute('readonly','');
+    Object.assign(helper.style,{position:'fixed',insetInlineStart:'-9999px',top:'0',opacity:'0'});
+    document.body.appendChild(helper); helper.focus(); helper.select(); helper.setSelectionRange(0,helper.value.length);
+    let ok = false; try{ ok = document.execCommand('copy'); }catch(_){ ok = false; }
+    helper.remove(); return ok;
+  }
+  async function pasteFromClipboard(){
+    if(navigator.clipboard && window.isSecureContext){
+      try{ return await navigator.clipboard.readText(); }catch(_){ /* browser denied permission */ }
+    }
+    // Browsers generally block scripted paste. Focus the editor so the user's normal paste shortcut works.
+    const input = $('#trInput'); input.focus();
+    const end = input.value.length; input.setSelectionRange(end,end);
+    notify('المتصفح مانع الوصول للحافظة — اضغط Ctrl+V أو ⌘V داخل خانة النص');
+    return null;
   }
 
   /* ---------- النطق ---------- */
@@ -449,6 +472,7 @@
     const rateBtn = e.target.closest('[data-out-rate]');
     if(rateBtn){
       state.outRate = rateBtn.dataset.outRate;
+      try{const prefs=JSON.parse(localStorage.getItem('lughaty-settings')||'{}');prefs.speed=state.outRate;localStorage.setItem('lughaty-settings',JSON.stringify(prefs));localStorage.setItem('lughaty-speed',state.outRate);window.dispatchEvent(new CustomEvent('lughaty:settings-change',{detail:prefs}))}catch(_){/* keep the local output rate even if preferences are unavailable */}
       $$('#outSpeeds button').forEach(b => b.classList.toggle('active', b === rateBtn));
       const r = state.lastResult;
       const out = r && (r.textMap ? r.textMap[state.to] : r.text);
@@ -466,7 +490,7 @@
       const r = state.lastResult;
       const out = r && (r.textMap ? r.textMap[state.to] : r.text);
       if(!out){ notify('لا توجد ترجمة لنسخها'); return; }
-      navigator.clipboard?.writeText(out).then(() => notify('تم نسخ الترجمة')).catch(() => notify('تعذّر النسخ'));
+      copyToClipboard(out).then(ok => notify(ok ? 'تم نسخ الترجمة' : 'النسخ التلقائي غير مدعوم — حدّد النص وانسخه يدوياً'));
       return;
     }
     if(e.target.closest('#saveOut')){
@@ -489,10 +513,11 @@
       return;
     }
     if(e.target.closest('#pasteText')){
-      navigator.clipboard?.readText().then(t => {
+      pasteFromClipboard().then(t => {
+        if(t === null) return;
         if(t){ $('#trInput').value = t; updateCount(); translate(); }
         else notify('الحافظة فارغة');
-      }).catch(() => notify('تعذّر الوصول إلى الحافظة — الصق يدوياً'));
+      });
       return;
     }
 
@@ -518,6 +543,7 @@
     if(e.target.closest('#accentToggle')){
       accent = accent === 'US' ? 'UK' : 'US';
       localStorage.setItem('lughaty-accent', accent);
+      try{const prefs=JSON.parse(localStorage.getItem('lughaty-settings')||'{}');prefs.accent=accent;localStorage.setItem('lughaty-settings',JSON.stringify(prefs));window.dispatchEvent(new CustomEvent('lughaty:settings-change',{detail:prefs}))}catch(_){/* retain the accent toggle even if preferences were malformed */}
       document.documentElement.dataset.accent = accent;
       const f = document.querySelector('[data-accent-flag]');
       if(f) f.textContent = accent;
@@ -624,6 +650,16 @@
     if(e.key === 'Escape'){ toggleMenu('from', false); toggleMenu('to', false); }
     if((e.key === 'Enter' || e.key === ' ') && e.target.id === 'fromSelect'){ e.preventDefault(); toggleMenu('from'); }
     if((e.key === 'Enter' || e.key === ' ') && e.target.id === 'toSelect'){ e.preventDefault(); toggleMenu('to'); }
+  });
+
+  window.addEventListener('lughaty:settings-change',e=>{
+    const s=e.detail||{};
+    if(['slow','normal','fast'].includes(s.speed))state.outRate=s.speed;
+    if(s.accent==='US'||s.accent==='UK'){
+      accent=s.accent;localStorage.setItem('lughaty-accent',accent);document.documentElement.dataset.accent=accent;
+      const flag=document.querySelector('[data-accent-flag]');if(flag)flag.textContent=accent;
+    }
+    document.querySelectorAll('[data-out-rate]').forEach(b=>{b.classList.toggle('active',b.dataset.outRate===state.outRate);b.setAttribute('aria-pressed',String(b.dataset.outRate===state.outRate))});
   });
 
   /* ---------- التشغيل ---------- */

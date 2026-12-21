@@ -72,6 +72,7 @@ const ICON_SPRITE = `
   <symbol id="ic-plus" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></symbol>
   <symbol id="ic-shuffle" viewBox="0 0 24 24"><path d="M4 7h3.5l3 4.5"/><path d="M4 17h3.5l9-12H20"/><path d="M4 12h3"/><path d="m17 3 3 2-3 2"/><path d="m17 19 3-2-3-2"/><path d="M15 11.5l4.5 6H20"/></symbol>
   <symbol id="ic-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".9" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ic-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17M8 13h.01M12 13h.01M16 13h.01M8 16.5h.01M12 16.5h.01"/></symbol>
 </svg>`;
 
 /* حقن الـsprite في الصفحة قبل أي شيء */

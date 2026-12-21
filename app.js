@@ -145,6 +145,82 @@ const arCount = (n, one, two, few, many) => {
 const wordCount = n => arCount(n, 'كلمة', 'كلمتان', 'كلمات', 'كلمة');
 const phraseCount = n => arCount(n, 'تعبير', 'تعبيران', 'تعبيرات', 'تعبيراً');
 const catCount = n => arCount(n, 'مجال', 'مجالان', 'مجالات', 'مجالاً');
+
+const FORMULA_TRANSLATIONS = {
+  'Subject + V1 / V1+s':'الفاعل + الفعل في صورته الأساسية؛ ونضيف s للفعل مع he / she / it في المضارع البسيط.',
+  'Subject + am/is/are + V-ing':'الفاعل + am أو is أو are حسب الفاعل + الفعل مضافاً إليه ing؛ للتعبير عن حدث مستمر.',
+  'Subject + have/has + V3':'الفاعل + have أو has حسب الفاعل + التصريف الثالث للفعل.',
+  'Subject + have/has been + V-ing':'الفاعل + have أو has + been + الفعل مضافاً إليه ing؛ لفعل بدأ سابقاً وما زال مستمراً.',
+  'Subject + V2 (ed / irregular)':'الفاعل + التصريف الثاني للفعل: نضيف ed للفعل المنتظم أو نستخدم شكله الشاذ.',
+  'Subject + was/were + V-ing':'الفاعل + was أو were حسب الفاعل + الفعل مضافاً إليه ing؛ لحدث كان مستمراً في الماضي.',
+  'Subject + had + V3':'الفاعل + had + التصريف الثالث؛ لحدث وقع قبل حدث ماضٍ آخر.',
+  'Subject + had been + V-ing':'الفاعل + had been + الفعل مضافاً إليه ing؛ لفعل استمر قبل نقطة ماضية.',
+  'Subject + will + V(base)':'الفاعل + will + الفعل في المصدر دون to؛ للتعبير عن المستقبل.',
+  'Subject + am/is/are + going to + V(base)':'الفاعل + am أو is أو are + going to + الفعل في المصدر؛ لنية أو خطة مستقبلية.',
+  'Subject + will be + V-ing':'الفاعل + will be + الفعل مضافاً إليه ing؛ لحدث سيكون جارياً في وقت مستقبلي.',
+  'Subject + will have + V3':'الفاعل + will have + التصريف الثالث؛ لحدث سيكتمل قبل وقت مستقبلي.',
+  'object + be + V3 (+ by agent)':'المفعول به + تصريف be المناسب + التصريف الثالث؛ ويمكن إضافة الفاعل بعد by.',
+  'If + present, present':'إذا جاء فعل الشرط في المضارع، يأتي جواب الشرط في المضارع أيضاً؛ للحقائق العامة.',
+  'If + present, will + V':'إذا جاء فعل الشرط في المضارع، نستخدم will مع المصدر في جواب الشرط؛ لاحتمال مستقبلي.',
+  'If + past simple, would + V':'إذا جاء فعل الشرط في الماضي البسيط، نستخدم would مع المصدر في جواب الشرط؛ لافتراض غير واقعي.',
+  'If + had + V3, would have + V3':'إذا جاء الشرط بـ had والتصريف الثالث، يأتي الجواب بـ would have والتصريف الثالث؛ لافتراض ماضٍ لم يحدث.',
+  'Subject + Verb + Object + Manner + Place + Time':'ترتيب الجملة: فاعل + فعل + مفعول به + كيفية الفعل + المكان + الزمان.',
+  'Aux + Subject + Verb (?) · Wh- + Aux + Subject + Verb':'السؤال: أداة مساعدة + فاعل + فعل؟ أو أداة استفهام + أداة مساعدة + فاعل + فعل.',
+  'V + V-ing · V + to + V':'بعض الأفعال يأتي بعدها فعل منتهٍ بـ ing، وأفعال أخرى يأتي بعدها to ثم المصدر.',
+  'person · place · thing · idea':'الاسم: كلمة تدل على شخص أو مكان أو شيء أو فكرة.',
+  'I · you · he · she · it · we · they':'الضمائر: أنا، أنت، هو، هي، هو/هي لغير العاقل، نحن، هم.',
+  'action (run) · state (know) · auxiliary (be, do, have)':'الفعل قد يدل على حركة، أو حالة، أو يعمل فعلاً مساعداً مثل be وdo وhave.',
+  'before noun · after be/seem/look':'تأتي الصفة غالباً قبل الاسم، أو بعد أفعال الربط مثل be وseem وlook.',
+  'quickly · very · always · here · yesterday':'الظرف يوضح كيفية الفعل أو درجته أو تكراره أو مكانه أو زمنه.',
+  'in · on · at · to · with · for · by':'حروف جر شائعة: في، على، عند، إلى، مع، من أجل، بواسطة؛ ويحدد السياق الاختيار.',
+  'and · but · because · although · so':'روابط بمعنى: و، لكن، لأن، رغم أن، لذلك.',
+  'a/an + countable singular · the + known / unique':'نستخدم a أو an مع اسم مفرد معدود غير محدد، وthe مع المعروف أو الفريد.',
+  '+s · +es · irregular (child → children)':'الجمع غالباً بإضافة s أو es، وبعض الأسماء لها جمع شاذ مثل child تصبح children.',
+  'much + uncountable · many + countable':'much مع الاسم غير المعدود، وmany مع الاسم المعدود الجمع.',
+  "'s for people · of for things":"نستخدم ’s غالباً للملكية مع الأشخاص، وof كثيراً مع الأشياء.",
+  'some / any / few / little / a lot of':'محددات كمية: some بعض، any أيّ/بعض في السؤال والنفي، few للقليل المعدود، little للقليل غير المعدود، وa lot of للكثير.',
+  'my/your/his · this/that/these/those':'صفات ملكية مثل my وyour وhis، وأسماء إشارة مثل this وthat وthese وthose.',
+  'adj + er + than · more + adj + than':'للمقارنة: صفة قصيرة + er + than، أو more قبل الصفة الأطول + than.',
+  'the + adj + est · the most + adj':'للتفضيل: the + صفة قصيرة + est، أو the most قبل الصفة الأطول.',
+  'opinion + size + age + shape + color + origin + material':'ترتيب الصفات عادةً: رأي، حجم، عمر، شكل، لون، منشأ، ثم مادة.',
+  "always > usually > often > sometimes > rarely > never":'ترتيب ظروف التكرار من الأكثر إلى الأقل: دائماً، عادةً، غالباً، أحياناً، نادراً، أبداً.',
+  'too + adj · adj + enough · very + adj':'too قبل الصفة للمبالغة، enough بعدها للدلالة على الكفاية، وvery قبلها للتأكيد.',
+  'so + adj · such + (a/an) + noun':'so يأتي قبل الصفة، وsuch قبل الاسم أو (a/an + صفة + اسم).',
+  'can + V(base) · could for past/polite':'can + مصدر للتعبير عن القدرة أو الإمكان؛ وcould للماضي أو الطلب المهذب.',
+  'may / might + V(base)':'may أو might + مصدر للتعبير عن الاحتمال.',
+  'must + V · have to + V':'must أو have to + مصدر للتعبير عن الإلزام.',
+  'should + V · ought to + V':'should أو ought to + مصدر للنصيحة أو ما ينبغي فعله.',
+  'would + V · used to + V':'would + مصدر لعادة ماضية في سياق مناسب، وused to + مصدر لعادة أو حالة سابقة انتهت.',
+  'If + past simple, would + V':'ماضٍ بسيط في جملة الشرط، ثم would + المصدر في النتيجة الافتراضية.',
+  'He said (that) + back-shifted tense':'في الكلام المنقول قد يرجع زمن الفعل خطوة إلى الماضي بعد said.',
+  'at + time · on + day/date · in + month/year/season':'نستخدم at مع الساعة، وon مع اليوم أو التاريخ، وin مع الشهر أو السنة أو الفصل.',
+  'in (inside) · on (surface) · at (point)':'in للداخل، وon لسطح، وat لنقطة أو موقع محدد.',
+  'to · into · onto · through · across · along':'حروف اتجاه وحركة: إلى، إلى داخل، إلى فوق سطح، عبر الداخل، من جانب لآخر، على امتداد.',
+  'verb/adj + fixed preposition':'بعض الأفعال والصفات ترتبط بحرف جر ثابت؛ احفظ التركيب كاملاً.',
+  'not after aux · do not + V':'ضع not بعد الفعل المساعد؛ ومع do not استخدم الفعل في المصدر.',
+  'positive statement + negative tag (and vice versa)':'جملة مثبتة يتبعها سؤال تأكيدي منفي، أو جملة منفية يتبعها سؤال تأكيدي مثبت.',
+  'noun + who/which/that/whose/where':'اسم + أداة وصل مناسبة: who للأشخاص، which للأشياء، that لكليهما غالباً، whose للملكية، where للمكان.',
+  'however · therefore · although · besides · in addition':'روابط للانتقال والتباين والنتيجة والإضافة: مع ذلك، لذلك، رغم أن، بالإضافة، علاوة على ذلك.',
+  'for + duration · since + point in time':'for مع مدة زمنية، وsince مع نقطة بداية محددة.',
+  'Wow! · Oh no! · Great! · Oops!':'أمثلة على التعجب: يا للروعة!، أوه لا!، رائع!، عفواً/أوبس! وتُستخدم للتعبير عن المشاعر.',
+  "'s for people · of for things":"نستخدم ’s غالباً لملكية الأشخاص، مثل Sara’s book، وof كثيراً لملكية الأشياء أو العلاقة بينها.",
+  '✗ I student → ✓ I am a student':'الخطأ: I student؛ والصحيح: I am a student. نحتاج الفعل be قبل الاسم في هذه الجملة.',
+  '✗ He have → ✓ He has':'الخطأ: He have؛ والصحيح: He has. نستخدم has مع he وshe وit في المضارع البسيط.',
+  "✗ I don't know nothing → ✓ I don't know anything":"في الإنجليزية القياسية نتجنب النفي المزدوج: نقول I don't know anything، لا I don't know nothing.",
+  '✗ depend of → ✓ depend on':'التركيب الصحيح هو depend on، أي يعتمد على؛ وليس depend of.',
+  'say something · tell somebody something':'say يتبعه الكلام المنقول غالباً، أما tell فيأتي بعده الشخص الذي نخبره: tell someone something.',
+  '✗ He drives careful → ✓ He drives carefully':'الخطأ: He drives careful؛ والصحيح: He drives carefully. نستخدم الظرف carefully لوصف طريقة القيادة.',
+  'make a decision · do homework':'نقول make a decision بمعنى يتخذ قراراً، وdo homework بمعنى يؤدي/يعمل الواجب.',
+  '✗ informations → ✓ information':'information اسم غير معدود؛ لا نضيف إليه s للجمع، ونقول some information أو a piece of information.',
+  '✗ Where you are going? → ✓ Where are you going?':'في السؤال نضع الفعل المساعد قبل الفاعل: Where are you going?'
+};
+function formulaArabic(formula){
+  const exact=FORMULA_TRANSLATIONS[formula]; if(exact) return exact;
+  const map=[['V1+s','الفعل الأساسي مع s للغائب المفرد'],['am/is/are','am أو is أو are حسب الفاعل'],['was/were','was أو were حسب الفاعل'],['have/has','have أو has حسب الفاعل'],['V(base)','الفعل في المصدر دون to'],['V-ing','الفعل مضافاً إليه ing'],['V3','التصريف الثالث للفعل'],['V2','التصريف الثاني للفعل'],['Subject','الفاعل'],['Object','المفعول به'],['Aux','الفعل المساعد'],['adj','صفة'],['noun','اسم'],['verb','فعل'],['present','المضارع'],['past simple','الماضي البسيط'],['irregular','شاذ'],['countable','معدود'],['uncountable','غير معدود'],['duration','مدة زمنية'],['point in time','نقطة زمنية'],['by agent','بواسطة الفاعل']];
+  let out=String(formula); map.forEach(([a,b])=>{out=out.replace(new RegExp(a.replace(/[.*+?^${}()|[\]\\]/g,'\$&'),'gi'),b);});
+  out=out.replace(/\s+\+\s+/g,' ثم ').replace(/\s+\/\s+/g,' أو ').replace(/\s+·\s+/g,'، ').replace(/→/g,' تصبح ').replace(/\bIf\b/g,'إذا').replace(/\bthan\b/gi,'من').replace(/\bfor\b/gi,'لمدة').replace(/\bto\b/gi,'إلى');
+  return `المعنى بالعربي: ${out}.`;
+}
 const ruleCount = n => arCount(n, 'قاعدة', 'قاعدتان', 'قواعد', 'قاعدة');
 
 /* --- الحالة --- */
@@ -184,7 +260,8 @@ function applyAccentUI(){
   if(!btn) return;
   const flag = btn.querySelector('[data-accent-flag]');
   if(flag) flag.textContent = ACCENTS[accent].short;
-  btn.title = `اللهجة الحالية: ${ACCENTS[accent].name} — اضغط للتبديل`;
+  btn.title = `اللهجة الافتراضية للنطق: ${ACCENTS[accent].name} — اضغط للتبديل`;
+  btn.setAttribute('aria-label', `اللهجة الافتراضية للنطق: ${ACCENTS[accent].name}. اضغط للتبديل`);
   document.querySelectorAll('[data-accent-name]').forEach(el => el.textContent = ACCENTS[accent].name);
   document.querySelectorAll('[data-accent-pill]').forEach(el => el.classList.toggle('active', el.dataset.accentPill === accent));
 }
@@ -192,6 +269,9 @@ function applyAccentUI(){
 function setAccent(next, silent){
   accent = next === 'UK' ? 'UK' : 'US';
   localStorage.setItem('lughaty-accent', accent);
+  // مزامنة خيار القائمة الرئيسية مع إعدادات الصوت المحفوظة، من غير أن تغيّره أزرار البطاقات.
+  settings.accent = accent;
+  saveSettings();
   applyAccentUI();
   if(!silent) notify(`أصبح النطق باللهجة ال${ACCENTS[accent].name} ${ACCENTS[accent].flag}`);
 }
@@ -208,6 +288,7 @@ function setSpeed(next, silent){
   if(!SPEEDS[next]) return;
   speed = next;
   localStorage.setItem('lughaty-speed', speed);
+  if(typeof settings !== 'undefined'){ settings.speed = speed; saveSettings(); }
   applySpeedUI();
   if(!silent) notify(`سرعة النطق: ${SPEEDS[speed].name}`);
 }
@@ -352,7 +433,7 @@ function animateCategoryDisplay(){
 function matches(w, matcher){
   const m = matcher || makeMatcher(query);
   return (!currentCategory || w.category.id === currentCategory.id)
-    && m(w.en, w.ar, w.category.ar, w.category.en, w.pron, ...extraMeanings(w.en, 'word'))
+    && m(w.en, w.ar, w.category.ar, w.category.en, ...extraMeanings(w.en, 'word'))
     && (currentFilter !== 'saved' || saved.has(w.id));
 }
 
@@ -380,10 +461,12 @@ function renderWords(){
         <span class="word-tag">${catIcon(w.category.id)} ${w.category.ar}</span>
       </div>
       <div class="word-card-audio">
-        <button class="mini-speak" data-speak="${w.id}" data-speak-text="${escapeHtml(w.en)}" aria-label="نطق عادي" title="سرعة عادية">${icon('speaker')}</button>
+        <button class="phrase-audio word-accent-audio" data-speak="${w.id}" data-say-accent="US" aria-label="نطق أمريكي" title="نطق أمريكي">🇺🇸 ${icon('speaker')}</button>
+        <button class="phrase-audio word-accent-audio" data-speak="${w.id}" data-say-accent="UK" aria-label="نطق بريطاني" title="نطق بريطاني">🇬🇧 ${icon('speaker')}</button>
+        <button class="mini-speak" data-speak="${w.id}" data-speak-text="${escapeHtml(w.en)}" aria-label="نطق عادي باللهجة الافتراضية" title="نطق باللهجة الافتراضية">${icon('speaker')}</button>
         <button class="mini-speak" data-speak="${w.id}" data-speak-text="${escapeHtml(w.en)}" data-speak-rate="slow" aria-label="نطق مبطّئ" title="مبطّئ">${icon('turtle')}</button>
         <button class="mini-speak" data-speak="${w.id}" data-speak-text="${escapeHtml(w.en)}" data-speak-rate="fast" aria-label="نطق مسرّع" title="مسرّع">${icon('rabbit')}</button>
-        ${pronBtn({ text:w.en, ar:w.ar, ipa:w.pron, kind:'word', label:'تدريب النطق — كلمة' })}
+        ${pronBtn({ text:w.en, ar:w.ar, kind:'word', label:'تدريب النطق — كلمة' })}
       </div>
     </article>`).join('');
   const emptyHTML = `
@@ -514,9 +597,33 @@ function renderPhrases(){
    القواعد
    =============================== */
 function renderGrammarChips(){
-  if(!$('#grammarChips')) return;
-  $('#grammarChips').innerHTML = `<button class="chip ${grammarSection === 'all' ? 'active' : ''}" data-rule-chip="all">${icon('grid')} كل الأبواب</button>` +
-    grammarSections.map(s => `<button class="chip ${grammarSection === s.id ? 'active' : ''}" data-rule-chip="${s.id}">${ruleIcon(s.id)} ${s.ar}</button>`).join('');
+  const box=$('#grammarChips');if(!box)return;
+  const total=grammarSections.reduce((n,s)=>n+s.items.length,0),selected=grammarSection==='all'?{ar:'كل أبواب القواعد',items:Array(total)}:(grammarSections.find(s=>s.id===grammarSection)||{ar:'كل أبواب القواعد',items:Array(total)});
+  const options=[['all',{id:'all',ar:'كل أبواب القواعد',items:Array(total)}],...grammarSections.map(s=>[s.id,s])];
+  const optionHTML=options.map(([id,s])=>`<button type="button" class="dd-item ${grammarSection===id?'active':''}" data-grammar-option="${escapeHtml(id)}" role="option" aria-selected="${grammarSection===id}">
+    <span class="dd-ico">${id==='all'?'📚':ruleIcon(id)}</span><span class="dd-text"><strong>${escapeHtml(s.ar)}</strong><small>${id==='all'?'عرض جميع القواعد':'قواعد هذا الباب'}</small></span>
+    <span class="dd-num">${arabicNumber(s.items.length)} <em>قاعدة</em></span><span class="dd-check">${grammarSection===id?'✓':''}</span>
+  </button>`).join('');
+  box.innerHTML=`<div class="grammar-picker dd-wrap" id="grammarPicker">
+    <span class="select-label">اختر باب القواعد</span>
+    <button type="button" class="dd-trigger grammar-category-trigger" id="grammarSectionTrigger" aria-expanded="false" aria-haspopup="listbox" aria-controls="grammarSectionPanel">
+      <span class="dd-trigger-ico">${grammarSection==='all'?'📚':ruleIcon(grammarSection)}</span>
+      <span class="dd-trigger-text"><strong id="grammarSectionValue">${escapeHtml(selected.ar)}</strong><small>${arabicNumber(selected.items.length)} قاعدة في ${grammarSection==='all'?'المكتبة':'هذا الباب'}</small></span>
+      <span class="dd-trigger-count">${arabicNumber(selected.items.length)}</span><svg class="ic dd-chevron" aria-hidden="true"><use href="#ic-chevron-down"></use></svg>
+    </button>
+    <div class="dd-panel grammar-picker-panel" id="grammarSectionPanel" hidden>
+      <div class="dd-search"><svg class="ic" aria-hidden="true"><use href="#ic-search"></use></svg><input id="grammarSectionSearch" type="search" placeholder="ابحث عن باب بالعربية أو الإنجليزية…" aria-label="ابحث عن باب القواعد" autocomplete="off"></div>
+      <div class="dd-list" id="grammarSectionList" role="listbox" aria-label="أبواب القواعد">${optionHTML}</div>
+      <div class="dd-foot"><span>${arabicNumber(grammarSections.length)} باباً · ${arabicNumber(total)} قاعدة</span><span>اختر باباً للعرض</span></div>
+    </div>
+    <select id="grammarSectionSelect" class="grammar-native-select" aria-hidden="true" tabindex="-1" hidden><option value="all" ${grammarSection==='all'?'selected':''}>كل أبواب القواعد</option>${grammarSections.map(s=>`<option value="${escapeHtml(s.id)}" ${grammarSection===s.id?'selected':''}>${escapeHtml(s.ar)}</option>`).join('')}</select>
+  </div>`;
+  const search=$('#grammarSectionSearch');
+  if(search)search.addEventListener('input',()=>{
+    const normalize=s=>String(s||'').normalize('NFD').replace(/[\u064B-\u065F\u0670\u0640]/g,'').toLocaleLowerCase(),q=normalize(search.value.trim());let visible=0;
+    document.querySelectorAll('#grammarSectionList [data-grammar-option]').forEach(item=>{const id=item.dataset.grammarOption,s=grammarSections.find(x=>x.id===id)||{ar:'كل أبواب القواعد'};const match=!q||normalize(`${s.ar} ${id} ${id==='all'?'grammar rules':''}`).includes(q);item.hidden=!match;if(match)visible++});
+    let empty=$('#grammarSectionEmpty');if(!visible&&!empty){empty=document.createElement('div');empty.id='grammarSectionEmpty';empty.className='dd-empty';empty.textContent='لم نعثر على باب بهذا الاسم';$('#grammarSectionList').appendChild(empty)}if(visible&&empty)empty.remove();
+  });
 }
 
 function ruleNum(secId, idx){
@@ -553,9 +660,9 @@ function renderGrammar(){
             ${numBadge(ruleNum(sec.id, i))}
             <span class="rule-level">${it.level}</span>
             <span class="rule-main">
-              <strong lang="en">${it.en}</strong>
-              <small>${it.ar}</small>
-              <code dir="ltr">${escapeHtml(it.formula)}</code>
+              <strong lang="en" dir="ltr">${it.en}</strong>
+              <small lang="ar" dir="rtl">${it.ar}</small>
+              <div class="grammar-formula"><code dir="ltr">${escapeHtml(it.formula)}</code><small class="formula-ar" lang="ar" dir="rtl">${escapeHtml(formulaArabic(it.formula))}</small></div>
             </span>
             <span class="rule-arrow">${icon('chevron-down')}</span>
             <span class="rule-tools">
@@ -594,13 +701,13 @@ function openGrammar(id){
         </div>
       </div>
       <p class="grammar-ar-title">${r.ar}</p>
-      <div class="formula-box" dir="ltr">${escapeHtml(r.formula)}</div>
+      <div class="formula-box" dir="ltr">${escapeHtml(r.formula)}</div><p class="formula-ar formula-ar-modal" lang="ar" dir="rtl">${escapeHtml(formulaArabic(r.formula))}</p>
       <div class="modal-section-title">متى نستخدمها؟</div>
       <p class="grammar-usage">${r.usage}</p>
       <div class="modal-section-title">أمثلة مترجمة</div>
       <div class="grammar-examples">
         ${r.examples.map(([en, ar]) => `<div class="g-example">
-          <p class="g-en" lang="en">${escapeHtml(en)}</p><p class="g-ar">${ar}</p>
+          <p class="g-en" lang="en" dir="ltr">${escapeHtml(en)}</p><p class="g-ar" lang="ar" dir="rtl">${escapeHtml(ar)}</p>
           <div class="mic-row-2">
             ${sentenceAudio(en, { label: 'اسمع (عادي أو مبطّئة)' })}
             ${pronBtn({ text:en, ar, kind:'sentence', label:'تدريب النطق — مثال' }, { cls:'wide-btn' })}
@@ -624,17 +731,24 @@ function openGrammar(id){
 function renderSuggestions(){
   const inp = $('#searchInput'); const el = $('#searchSuggestions');
   if(!inp || !el) return;
-  const q = inp.value.trim().toLowerCase();
-  if(!q){ el.hidden = true; return; }
-  const m = makeMatcher(q);
-  const words = allWords.filter(w => m(w.en, w.ar, w.category.ar, ...extraMeanings(w.en, 'word'))).slice(0, 5)
-    .map(w => `<button class="suggestion" data-suggest="${w.id}"><span class="suggestion-emoji">${w.emoji}</span><strong>${w.en}</strong><small>${w.ar}</small></button>`);
-  const phrases = allPhrases.filter(p => m(p.en, p.ar)).slice(0, 2)
-    .map(p => `<button class="suggestion suggestion-phrase" data-suggest-phrase="${p.id}"><span class="suggestion-emoji">${icon('translate')}</span><strong>${escapeHtml(p.en)}</strong><small>تعبير · ${p.ar}</small></button>`);
-  const rules = allRules.filter(r => m(r.en, r.ar)).slice(0, 2)
-    .map(r => `<button class="suggestion suggestion-rule" data-suggest-rule="${r.id}"><span class="suggestion-emoji">${icon('book')}</span><strong>${r.en}</strong><small>قاعدة · ${r.ar}</small></button>`);
-  el.innerHTML = [...words, ...phrases, ...rules].join('');
-  el.hidden = !(words.length || phrases.length || rules.length);
+  const q = inp.value.trim();
+  if(!q){ el.hidden = true; inp.setAttribute('aria-expanded','false'); return; }
+  const m = makeMatcher(q.toLowerCase());
+  const rank = (a,b) => {
+    const qn=normalizeSearch(q);
+    const score=x=>{const fields=[x.en,x.ar].map(v=>normalizeSearch(v||''));return fields.some(v=>v===qn)?0:fields.some(v=>v.startsWith(qn))?1:2;};
+    return score(a)-score(b);
+  };
+  const words = allWords.filter(w => m(w.en, w.ar, w.category.ar, ...extraMeanings(w.en, 'word'))).sort(rank).slice(0, 5)
+    .map(w => `<button type="button" role="option" aria-label="كلمة: ${escapeHtml(w.en)}، ${escapeHtml(w.ar)}" class="suggestion" data-suggest="${escapeHtml(w.id)}"><span class="suggestion-emoji">${escapeHtml(w.emoji||'✦')}</span><span class="suggestion-copy"><strong lang="en" dir="ltr">${escapeHtml(w.en)}</strong><small lang="ar" dir="rtl">${escapeHtml(w.ar)}</small></span><span class="suggestion-kind">كلمة</span></button>`);
+  const phrases = allPhrases.filter(p => m(p.en, p.ar)).sort(rank).slice(0, 2)
+    .map(p => `<button type="button" role="option" aria-label="تعبير: ${escapeHtml(p.en)}، ${escapeHtml(p.ar)}" class="suggestion suggestion-phrase" data-suggest-phrase="${escapeHtml(p.id)}"><span class="suggestion-emoji">${icon('translate')}</span><span class="suggestion-copy"><strong lang="en" dir="ltr">${escapeHtml(p.en)}</strong><small lang="ar" dir="rtl">${escapeHtml(p.ar)}</small></span><span class="suggestion-kind">تعبير</span></button>`);
+  const rules = allRules.filter(r => m(r.en, r.ar)).sort(rank).slice(0, 2)
+    .map(r => `<button type="button" role="option" aria-label="قاعدة: ${escapeHtml(r.en)}، ${escapeHtml(r.ar)}" class="suggestion suggestion-rule" data-suggest-rule="${escapeHtml(r.id)}"><span class="suggestion-emoji">${icon('book')}</span><span class="suggestion-copy"><strong lang="en" dir="ltr">${escapeHtml(r.en)}</strong><small lang="ar" dir="rtl">${escapeHtml(r.ar)}</small></span><span class="suggestion-kind">قاعدة</span></button>`);
+  const results=[...words,...phrases,...rules];
+  el.innerHTML = results.length ? `<div class="suggestion-heading"><span>أفضل النتائج</span><small>${results.length.toLocaleString('ar')} اقتراحات</small></div>${results.join('')}<button type="button" class="suggestion-more" data-search-more>عرض كل النتائج عن «${escapeHtml(q)}» <span aria-hidden="true">←</span></button>` : `<div class="suggestion-empty"><span>⌕</span><div><strong>لا توجد اقتراحات مطابقة</strong><small>جرّب كلمة أخرى بالعربية أو الإنجليزية.</small></div></div>`;
+  el.hidden = false;
+  inp.setAttribute('aria-expanded','true');
 }
 
 function setSearch(value){
@@ -744,11 +858,11 @@ function openWord(id){
       <span class="modal-category">${catIcon(w.category.id)} &nbsp; ${w.category.ar} · ${w.category.en}</span>
       <div class="modal-title-row">
         <div class="modal-title-main">
-          <h2 class="modal-title" id="modalWord" lang="en">${w.en}<span class="modal-pron" lang="en">${w.pron}</span></h2>
+          <h2 class="modal-title" id="modalWord" lang="en">${w.en}</h2>
         </div>
         <div class="modal-title-actions">
           <button class="round-action" data-speak="${w.id}" title="استمع للنطق" aria-label="استمع للنطق">${icon('speaker')}</button>
-          ${pronBtn({ text:w.en, ar:w.ar, ipa:w.pron, kind:'word', label:'تدريب النطق — كلمة' }, { cls:'big' })}
+          ${pronBtn({ text:w.en, ar:w.ar, kind:'word', label:'تدريب النطق — كلمة' }, { cls:'big' })}
           <button class="round-action modal-save ${saved.has(id) ? 'saved' : ''}" data-save="${id}" title="حفظ الكلمة" aria-label="حفظ الكلمة">${icon(saved.has(id) ? 'heart-fill' : 'heart')}</button>
         </div>
       </div>
@@ -776,6 +890,7 @@ function openWord(id){
   modal.dataset.currentWord = id;
   modal.hidden = false;
   document.body.style.overflow = 'hidden';
+  if(settings.autoSpeak && 'speechSynthesis' in window) setTimeout(() => { if(!modal.hidden) speak(w.en); }, 140);
 }
 
 function openPhrase(id){
@@ -813,6 +928,7 @@ function openPhrase(id){
   modal.dataset.currentPhrase = id;
   modal.hidden = false;
   document.body.style.overflow = 'hidden';
+  if(settings.autoSpeak && 'speechSynthesis' in window) setTimeout(() => { if(!modal.hidden) speak(p.en); }, 140);
 }
 
 function closeModal(id){
@@ -877,7 +993,6 @@ document.addEventListener('click', e => {
         : (allPhrases.find(x => x.id === target.dataset.speakPhrase) || {}).en;
       if(text) speak(text, code);
     }
-    setAccent(code, true);
     return;
   }
   if(e.target.closest('#accentToggle')){
@@ -904,7 +1019,7 @@ document.addEventListener('click', e => {
   if(pchip){
     phraseCategory = phraseCategory === pchip.dataset.phraseChip ? 'all' : pchip.dataset.phraseChip;
     phraseQuery = ''; const pi = $('#phraseSearchInput'); if(pi) pi.value = '';
-    visiblePhrases = 9; renderPhraseChips(); renderPhrases();
+    visiblePhrases = 9; phraseStart = 1; renderPhraseChips(); renderPhrases();
     return;
   }
   const rtoggle = e.target.closest('[data-rules-toggle]');
@@ -936,7 +1051,6 @@ document.addEventListener('click', e => {
     const code = say.dataset.sayAccent || accent;
     const rate = say.dataset.sayRate === 'slow' ? SPEEDS.slow.value
                : say.dataset.sayRate === 'fast' ? SPEEDS.fast.value : null;
-    if(say.dataset.sayAccent) setAccent(code, true);
     speak(say.dataset.say, code, rate);
     return;
   }
@@ -952,7 +1066,6 @@ document.addEventListener('click', e => {
     const w = allWords.find(x => x.id === speakBtn.dataset.speak);
     if(!w) return;
     const code = speakBtn.dataset.sayAccent || accent;
-    if(speakBtn.dataset.sayAccent) setAccent(code, true);
     const rate = speakBtn.dataset.speakRate === 'slow' ? SPEEDS.slow.value
                : speakBtn.dataset.speakRate === 'fast' ? SPEEDS.fast.value : null;
     speak(w.en, code, rate);
@@ -965,7 +1078,6 @@ document.addEventListener('click', e => {
     const p = allPhrases.find(x => x.id === speakP.dataset.speakPhrase);
     if(!p) return;
     const code = speakP.dataset.sayAccent || accent;
-    if(speakP.dataset.sayAccent) setAccent(code, true);
     const rate = speakP.dataset.speakRate === 'slow' ? SPEEDS.slow.value
                : speakP.dataset.speakRate === 'fast' ? SPEEDS.fast.value : null;
     speak(p.en, code, rate);
@@ -984,7 +1096,9 @@ document.addEventListener('click', e => {
   const openP = e.target.closest('[data-open-phrase]');
   if(openP){ openPhrase(openP.dataset.openPhrase); return; }
 
-  /* اقتراحات */
+  /* اقتراحات البحث */
+  const moreSearch=e.target.closest('[data-search-more]');
+  if(moreSearch){const value=$('#searchInput')?.value||'';const box=$('#searchSuggestions');if(box)box.hidden=true;goSearch(value);return;}
   const sug = e.target.closest('[data-suggest]');
   if(sug){ const _ss=$('#searchSuggestions'); if(_ss) _ss.hidden = true; openWord(sug.dataset.suggest); return; }
   const sugP = e.target.closest('[data-suggest-phrase]');
@@ -1031,7 +1145,7 @@ document.addEventListener('click', e => {
   }
 
   if(e.target.id === 'searchButton'){ const si=$('#searchInput'); if(si) setSearch(si.value); }
-  if(e.target.id === 'phraseSearchButton'){ const pi=$('#phraseSearchInput'); if(pi){ phraseQuery = pi.value; visiblePhrases = 9; renderPhrases(); } }
+  if(e.target.id === 'phraseSearchButton'){ const pi=$('#phraseSearchInput'); if(pi){ phraseQuery = pi.value; visiblePhrases = 9; phraseStart = 1; renderPhrases(); } }
 
   /* منتقي المجالات */
   if(e.target.closest('#catPickerTrigger')){ openCatPicker(); return; }
@@ -1078,6 +1192,20 @@ document.addEventListener('click', e => {
   }
 });
 
+document.addEventListener('click',e=>{
+  const trigger=e.target.closest('#grammarSectionTrigger');
+  if(trigger){const panel=$('#grammarSectionPanel'),open=panel.hidden;panel.hidden=!open;panel.classList.toggle('show',open);trigger.setAttribute('aria-expanded',String(open));if(open)setTimeout(()=>$('#grammarSectionSearch')?.focus(),40);return;}
+  const option=e.target.closest('[data-grammar-option]');
+  if(option){grammarSection=option.dataset.grammarOption;renderGrammarChips();renderGrammar();return;}
+  if(!e.target.closest('#grammarPicker')){const panel=$('#grammarSectionPanel'),button=$('#grammarSectionTrigger');if(panel&&!panel.hidden){panel.hidden=true;panel.classList.remove('show');button?.setAttribute('aria-expanded','false')}}
+});
+document.addEventListener('keydown',e=>{
+  const panel=$('#grammarSectionPanel'),trigger=$('#grammarSectionTrigger');if(!panel||!trigger)return;
+  if(e.key==='Escape'&&!panel.hidden){panel.hidden=true;panel.classList.remove('show');trigger.setAttribute('aria-expanded','false');trigger.focus();e.preventDefault();return;}
+  if(e.target===trigger&&e.key==='ArrowDown'){if(panel.hidden){panel.hidden=false;panel.classList.add('show');trigger.setAttribute('aria-expanded','true')}panel.querySelector('[data-grammar-option]:not([hidden])')?.focus();e.preventDefault();return;}
+  if(e.target.matches('#grammarSectionList [data-grammar-option]')&&['ArrowDown','ArrowUp','Home','End'].includes(e.key)){const items=[...panel.querySelectorAll('[data-grammar-option]:not([hidden])')];let i=items.indexOf(e.target);i=e.key==='Home'?0:e.key==='End'?items.length-1:(i+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;items[i]?.focus();e.preventDefault();}
+});
+
 const phraseSelect = $('#phraseSelect');
 if(phraseSelect){
   phraseSelect.addEventListener('change', e => {
@@ -1113,14 +1241,24 @@ if(cpInput){
 const _searchInput = $('#searchInput');
 if(_searchInput){
   _searchInput.addEventListener('input', renderSuggestions);
+  _searchInput.setAttribute('aria-controls','searchSuggestions');
+  _searchInput.setAttribute('aria-expanded','false');
   _searchInput.addEventListener('keydown', e => {
+    const box=$('#searchSuggestions');
+    if(e.key === 'ArrowDown' && box && !box.hidden){e.preventDefault();const first=box.querySelector('[role="option"]');if(first)first.focus();return;}
     if(e.key === 'Enter'){ e.preventDefault(); if(CURRENT_PAGE === 'words') setSearch(e.target.value); else goSearch(e.target.value); }
+  });
+  $('#searchSuggestions')?.addEventListener('keydown',e=>{
+    const options=[...e.currentTarget.querySelectorAll('[role="option"]')],i=options.indexOf(document.activeElement);
+    if(e.key==='ArrowDown'){e.preventDefault();options[Math.min(i+1,options.length-1)]?.focus();}
+    if(e.key==='ArrowUp'){e.preventDefault();if(i<=0)_searchInput.focus();else options[i-1].focus();}
+    if(e.key==='Escape'){e.preventDefault();e.currentTarget.hidden=true;_searchInput.setAttribute('aria-expanded','false');_searchInput.focus();}
   });
 }
 const phraseInput = $('#phraseSearchInput');
 if(phraseInput){
-  phraseInput.addEventListener('input', e => { phraseQuery = e.target.value; visiblePhrases = 9; renderPhrases(); });
-  phraseInput.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); phraseQuery = e.target.value; visiblePhrases = 9; renderPhrases(); } });
+  phraseInput.addEventListener('input', e => { phraseQuery = e.target.value; visiblePhrases = 9; phraseStart = 1; renderPhrases(); });
+  phraseInput.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); phraseQuery = e.target.value; visiblePhrases = 9; phraseStart = 1; renderPhrases(); } });
 }
 
 document.addEventListener('keydown', e => {
@@ -1657,14 +1795,15 @@ document.addEventListener('click', e => {
   if(pick){
     e.preventDefault();
     const id = pick.dataset.ddPick;
-    if(document.getElementById('wordCatDD').contains(pick)){
+    const wordWrap = document.getElementById('wordCatDD');
+    if(wordWrap && wordWrap.contains(pick)){
       currentCategory = id === 'all' ? null : categories.find(c => c.id === id) || null;
       currentFilter = 'all'; visibleCount = 12;
       updateFilterButtons(); renderCategorySelect(); renderWords(); renderWordCatDD(); setDD('wordCatDD', false);
       notify(currentCategory ? `المجال: ${currentCategory.ar}` : 'عرضنا كل المجالات');
     } else {
       phraseCategory = id; phraseQuery = ''; const pi = $('#phraseSearchInput'); if(pi) pi.value = '';
-      visiblePhrases = 9; renderPhraseChips(); renderPhrases(); renderPhraseDD(); setDD('phraseDD', false);
+      visiblePhrases = 9; phraseStart = 1; renderPhraseChips(); renderPhrases(); renderPhraseDD(); setDD('phraseDD', false);
       const g = allPhraseGroups.find(x => x.id === id);
       notify(g ? `الباب: ${g.ar}` : 'عرضنا كل الأبواب');
     }
@@ -1783,8 +1922,6 @@ function openMicModal(opts){
   wordEl.setAttribute('dir', isAr ? 'rtl' : 'ltr');
   document.getElementById('micCoachHeard').setAttribute('dir', isAr ? 'rtl' : 'ltr');
   document.getElementById('micCoachWordAr').textContent = micModalState.targetAr || '';
-  const ipa = document.getElementById('micCoachIpa');
-  if(ipa){ ipa.textContent = ''; ipa.hidden = true; }
 
   document.getElementById('micCoachHeard').innerHTML = '<span class="placeholder">اضغط المايك أو مفتاح المسافة واقرأ بصوت واضح…</span>';
   document.getElementById('micCoachVerdict').innerHTML = '<strong>—</strong>لسه ما سمعتش';
@@ -1907,7 +2044,10 @@ document.addEventListener('click', e => {
     micModalState.autoStart = !micModalState.autoStart;
     const cb = document.getElementById('micCoachAuto');
     cb.checked = micModalState.autoStart;
+    settings.micAuto = micModalState.autoStart;
+    saveSettings();
     localStorage.setItem('lughaty-mic-autostart', micModalState.autoStart ? '1' : '0');
+    syncSettingsUI();
     notify(micModalState.autoStart ? 'هنبدأ التسجيل تلقائياً عند فتح النافذة' : 'التسجيل هيتشغّل بالضغط فقط');
     return;
   }
@@ -1945,19 +2085,26 @@ function saveSettings(){ localStorage.setItem(SETTINGS_KEY, JSON.stringify(setti
 
 function applySettings(){
   const html = document.documentElement;
+  const sizeScale = { sm:.92, md:1, lg:1.12, xl:1.24 };
+  if(!sizeScale[settings.fontSize]) settings.fontSize = DEFAULT_SETTINGS.fontSize;
+  if(!['teal','sage','amber','indigo','rose'].includes(settings.theme)) settings.theme = DEFAULT_SETTINGS.theme;
+  if(!['ar','en'].includes(settings.lang)) settings.lang = DEFAULT_SETTINGS.lang;
+  if(!['cozy','compact'].includes(settings.density)) settings.density = DEFAULT_SETTINGS.density;
   html.dataset.theme = settings.theme;
   html.dataset.fontsize = settings.fontSize;
   html.dataset.density = settings.density;
+  html.style.setProperty('--site-scale', String(sizeScale[settings.fontSize]));
   html.classList.toggle('dark-mode', !!settings.dark);
   html.classList.toggle('reduce-motion', !!settings.reduceMotion);
-  html.lang = settings.lang === 'en' ? 'en' : 'ar';
+  html.lang = 'ar';
   html.dir = settings.lang === 'en' ? 'ltr' : 'rtl';
-  // مزامنة مع إعدادات الصوت الموجودة
-  if(settings.accent && settings.accent !== accent){
-    accent = settings.accent;
-    document.querySelectorAll('[data-accent-flag]').forEach(f => f.textContent = accent);
+  // Keep the header, card controls, and each pronunciation tool in sync with the saved defaults.
+  setAccent(settings.accent === 'UK' ? 'UK' : 'US', true);
+  setSpeed(SPEEDS[settings.speed] ? settings.speed : 'normal', true);
+  if(typeof micModalState !== 'undefined'){
+    micModalState.autoStart = settings.micAuto !== false;
+    localStorage.setItem('lughaty-mic-autostart', micModalState.autoStart ? '1' : '0');
   }
-  if(settings.speed && SPEEDS[settings.speed] && settings.speed !== speed) speed = settings.speed;
   syncSettingsUI();
 }
 
@@ -1971,12 +2118,23 @@ function syncSettingsUI(){
   document.querySelectorAll('#themeSwatches .sw').forEach(b => b.classList.toggle('active', b.dataset.theme === settings.theme));
 }
 
+window.addEventListener('storage', e => {
+  if(e.key !== SETTINGS_KEY) return;
+  try{ settings = Object.assign({}, DEFAULT_SETTINGS, JSON.parse(e.newValue || '{}')); applySettings(); }
+  catch(_){ /* ignore malformed preferences from another tab */ }
+});
+
 document.addEventListener('change', e => {
+  if(e.target.id === 'grammarSectionSelect'){ grammarSection=e.target.value; renderGrammarChips(); renderGrammar(); return; }
+  if(e.target.id === 'verbCategorySelect'){ verbCat=e.target.value; verbStart=1; visibleVerbs=10; renderVerbs(); return; }
   const inp = e.target.closest('[data-setting]');
   if(!inp) return;
   const k = inp.dataset.setting;
   settings[k] = inp.type === 'checkbox' ? inp.checked : inp.value;
-  if(k === 'micAuto'){ micModalState.autoStart = !!settings.micAuto; }
+  if(k === 'micAuto'){
+    micModalState.autoStart = !!settings.micAuto;
+    localStorage.setItem('lughaty-mic-autostart', micModalState.autoStart ? '1' : '0');
+  }
   if(k === 'dark'){ /* بيظهر في تابين */ }
   saveSettings(); applySettings();
   if(typeof saveAccountSnapshot === 'function') saveAccountSnapshot();
@@ -2214,7 +2372,8 @@ const _origPersist = persistSaved;
 persistSaved = function(){ _origPersist(); if(currentUser()) saveAccountSnapshot(); };
 
 /* التهيئة */
-micModalState.autoStart = localStorage.getItem('lughaty-mic-autostart') !== '0';
+micModalState.autoStart = settings.micAuto !== false;
+localStorage.setItem('lughaty-mic-autostart', micModalState.autoStart ? '1' : '0');
 applySettings(); renderAccount();
 
 /* خانة القائمة السريعة (٣ شرط تحت بعض) */
@@ -2494,8 +2653,39 @@ function renderVerbChips(){
   if(!box) return;
   const cats = Object.entries(VERB_DATA);
   const total = cats.reduce((n, [, b]) => n + b.items.length, 0);
-  box.innerHTML = `<button class="chip ${verbCat === 'all' ? 'active' : ''}" data-verb-cat="all">📚 كل الأفعال <span>${arabicNumber(total)}</span></button>` +
-    cats.map(([id, b]) => `<button class="chip ${verbCat === id ? 'active' : ''}" data-verb-cat="${id}">${b.icon} ${b.ar} <span>${arabicNumber(b.items.length)}</span></button>`).join('');
+  const selected = verbCat === 'all' ? {ar:'كل الأفعال',icon:'📚',items:Array(total)} : (VERB_DATA[verbCat] || {ar:'كل الأفعال',icon:'📚',items:Array(total)});
+  const options = [['all',{ar:'كل الأفعال',icon:'📚',items:Array(total)}],...cats];
+  const optionHTML = options.map(([id,b])=>`<button type="button" class="dd-item ${verbCat===id?'active':''}" data-verb-option="${escapeHtml(id)}" role="option" aria-selected="${verbCat===id}">
+    <span class="dd-ico">${b.icon}</span><span class="dd-text"><strong>${escapeHtml(b.ar)}</strong><small>${id==='all'?'عرض القاموس بالكامل':'أفعال هذا المجال'}</small></span>
+    <span class="dd-num">${arabicNumber(b.items.length)} <em>فعل</em></span><span class="dd-check">${verbCat===id?'✓':''}</span>
+  </button>`).join('');
+  box.innerHTML = `<div class="verb-picker dd-wrap" id="verbPicker">
+    <span class="select-label">اختر مجال الأفعال</span>
+    <button type="button" class="dd-trigger verb-category-trigger" id="verbCategoryTrigger" aria-expanded="false" aria-haspopup="listbox" aria-controls="verbCategoryPanel">
+      <span class="dd-trigger-ico" id="verbCategoryIcon">${selected.icon}</span>
+      <span class="dd-trigger-text"><strong id="verbCategoryValue">${escapeHtml(selected.ar)}</strong><small id="verbCategorySub">${arabicNumber(selected.items.length)} فعل ضمن ${verbCat==='all'?'القاموس':'هذا المجال'}</small></span>
+      <span class="dd-trigger-count">${arabicNumber(selected.items.length)}</span><svg class="ic dd-chevron" aria-hidden="true"><use href="#ic-chevron-down"></use></svg>
+    </button>
+    <div class="dd-panel verb-picker-panel" id="verbCategoryPanel" hidden>
+      <div class="dd-search"><svg class="ic" aria-hidden="true"><use href="#ic-search"></use></svg><input id="verbCategorySearch" type="search" placeholder="ابحث عن مجال بالعربية أو الإنجليزية…" aria-label="ابحث عن مجال الأفعال" autocomplete="off"></div>
+      <div class="dd-list" id="verbCategoryList" role="listbox" aria-label="مجالات الأفعال">${optionHTML}</div>
+      <div class="dd-foot"><span>${arabicNumber(cats.length)} مجالاً · ${arabicNumber(total)} فعل</span><span>اختر مجالاً للعرض</span></div>
+    </div>
+    <select id="verbCategorySelect" class="verb-native-select" aria-hidden="true" tabindex="-1" hidden><option value="all" ${verbCat==='all'?'selected':''}>كل الأفعال</option>${cats.map(([id,b])=>`<option value="${escapeHtml(id)}" ${verbCat===id?'selected':''}>${escapeHtml(b.ar)}</option>`).join('')}</select>
+  </div>`;
+  const search=document.getElementById('verbCategorySearch');
+  if(search) search.addEventListener('input',()=>{
+    const normalize=s=>String(s||'').normalize('NFD').replace(/[\u064B-\u065F\u0670\u0640]/g,'').toLocaleLowerCase();
+    const q=normalize(search.value.trim());let visible=0;
+    document.querySelectorAll('#verbCategoryList [data-verb-option]').forEach(item=>{
+      const id=item.dataset.verbOption,b=VERB_DATA[id]||{ar:'كل الأفعال',icon:'📚'};
+      const hay=normalize(`${b.ar} ${id} ${id==='all'?'كل الأفعال جميع المجالات':''}`);
+      const match=!q||hay.includes(q);item.hidden=!match;if(match)visible++;
+    });
+    let empty=document.getElementById('verbCategoryEmpty');
+    if(!visible&&!empty){empty=document.createElement('div');empty.id='verbCategoryEmpty';empty.className='dd-empty';empty.textContent='لم نعثر على مجال بهذا الاسم';document.getElementById('verbCategoryList').appendChild(empty)}
+    if(visible&&empty)empty.remove();
+  });
 }
 function renderVerbs(){
   const grid = document.getElementById('verbGrid');
@@ -2548,6 +2738,19 @@ function renderVerbs(){
 if(document.getElementById('verbGrid')){
   renderVerbs();
   document.addEventListener('click', e => {
+    const pickerTrigger=e.target.closest('#verbCategoryTrigger');
+    if(pickerTrigger){
+      const panel=document.getElementById('verbCategoryPanel'),open=panel.hidden;
+      panel.hidden=!open;panel.classList.toggle('show',open);pickerTrigger.setAttribute('aria-expanded',String(open));
+      if(open){const search=document.getElementById('verbCategorySearch');setTimeout(()=>search&&search.focus(),40)}
+      return;
+    }
+    const pickerOption=e.target.closest('[data-verb-option]');
+    if(pickerOption){verbCat=pickerOption.dataset.verbOption;verbStart=1;visibleVerbs=10;renderVerbs();return;}
+    if(!e.target.closest('#verbPicker')){
+      const panel=document.getElementById('verbCategoryPanel'),trigger=document.getElementById('verbCategoryTrigger');
+      if(panel&&!panel.hidden){panel.hidden=true;panel.classList.remove('show');if(trigger)trigger.setAttribute('aria-expanded','false')}
+    }
     const chip = e.target.closest('[data-verb-cat]');
     if(chip){ verbCat = chip.dataset.verbCat; verbStart = 1; visibleVerbs = 10; renderVerbs(); return; }
     if(e.target.id === 'loadMoreVerbs'){ visibleVerbs += 10; renderVerbs(); return; }
@@ -2564,6 +2767,20 @@ if(document.getElementById('verbGrid')){
       addSavedVerb(obj.v, obj.ar);
       save.classList.add('saved');
       notify('حفظنا الفعل: ' + obj.v);
+    }
+  });
+  document.addEventListener('keydown',e=>{
+    const panel=document.getElementById('verbCategoryPanel'),trigger=document.getElementById('verbCategoryTrigger');
+    if(!panel||!trigger)return;
+    if(e.key==='Escape'&&!panel.hidden){panel.hidden=true;panel.classList.remove('show');trigger.setAttribute('aria-expanded','false');trigger.focus();e.preventDefault();return;}
+    if(e.target===trigger&&e.key==='ArrowDown'){
+      if(panel.hidden){panel.hidden=false;panel.classList.add('show');trigger.setAttribute('aria-expanded','true')}
+      const first=panel.querySelector('[data-verb-option]:not([hidden])');if(first)first.focus();e.preventDefault();return;
+    }
+    if(e.target.matches('#verbCategoryList [data-verb-option]')&&['ArrowDown','ArrowUp','Home','End'].includes(e.key)){
+      const items=[...panel.querySelectorAll('[data-verb-option]:not([hidden])')];let i=items.indexOf(e.target);
+      i=e.key==='Home'?0:e.key==='End'?items.length-1:(i+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;
+      if(items[i])items[i].focus();e.preventDefault();
     }
   });
   const vi = document.getElementById('verbSearchInput');

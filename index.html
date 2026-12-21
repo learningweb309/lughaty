@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#f8f7f3" />
+  <meta name="theme-color" content="#F6F4EC" />
   <title>لُغتي — قاموس إنجليزي عربي وتعلّم النطق</title>
   <meta name="description" content="لُغتي — قاموس إنجليزي عربي شامل: أكثر من ١٤٠٠٠ كلمة في ٦٣ مجالاً، ٧٥٠ تعبيراً يومياً، ٩٠ قاعدة مشروحة وتدريب على النطق بالمايك.">
   <meta name="keywords" content="قاموس إنجليزي عربي, تعلم الإنجليزية, ترجمة, نطق الكلمات, قواعد اللغة الإنجليزية, أفعال إنجليزية, Arabic English dictionary">
   <meta name="author" content="لُغتي">
-  <meta name="theme-color" content="#0E2E2C">
+  <meta name="theme-color" content="#0F3432">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="لُغتي">
   <meta property="og:title" content="لُغتي — قاموس إنجليزي عربي وتعلّم النطق">
@@ -28,19 +28,21 @@
   <link rel="stylesheet" href="grammar.css" />
   <link rel="stylesheet" href="enhancements.css" />
   <link rel="stylesheet" href="brand.css" />
+  <link rel="icon" type="image/svg+xml" href="brand-mark.svg">
+  <link rel="stylesheet" href="identity.css">
 </head>
 <body data-page="home">
   <div class="read-progress" aria-hidden="true"><span></span></div>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="لُغتي - الرئيسية"><span class="brand-symbol">L<span>.</span></span><span class="brand-name">لُغتي<span class="brand-sub">قاموسك الأقرب إليك</span></span></a>
+      <a class="brand" href="index.html" aria-label="لُغتي - الرئيسية"><img class="brand-symbol" src="brand-mark.svg" alt="" width="46" height="46"><span class="brand-name">لُغتي<span class="brand-sub">قاموسك الأقرب إليك</span></span></a>
       <nav class="main-nav" aria-label="التنقل الرئيسي">
         <a href="index.html" class="nav-link active" data-nav="home">الرئيسية</a>
         <a href="translate.html" class="nav-link" data-nav="translate"><svg class="ic nav-ic" aria-hidden="true"><use href="#ic-translate"></use></svg> ترجمة</a>
         <a href="categories.html" class="nav-link" data-nav="categories">المجالات</a>
         <a href="words.html" class="nav-link" data-nav="words">الكلمات</a><a href="verbs.html" class="nav-link" data-nav="verbs">الأفعال</a>
         <a href="expressions.html" class="nav-link" data-nav="expressions">التعبيرات</a>
-        <a href="grammar.html" class="nav-link" data-nav="grammar">القواعد</a>
+        <a href="grammar.html" class="nav-link" data-nav="grammar">القواعد</a> <a href="learning.html" class="nav-link" data-nav="learning">مركز التعلّم</a>
 <a href="speech.html" class="nav-link" data-nav="speech">تدريب النطق</a>
         <a href="saved.html" class="nav-link" data-nav="saved">مكتبتي</a>
       </nav>
@@ -49,16 +51,16 @@
           <span class="accent-flag" data-accent-flag>US</span>
           <span class="accent-label">اللهجة</span>
         </button>
-        <button class="header-fav" id="headerFav" aria-label="الكلمات المحفوظة">
+        <button class="header-fav" id="headerFav" aria-label="مكتبتي — الكلمات المحفوظة">
           <svg class="ic" aria-hidden="true"><use href="#ic-heart"></use></svg>
-          <span>المحفوظات</span><span class="fav-count" id="favCount">0</span>
+          <span>مكتبتي</span><span class="fav-count" id="favCount">0</span>
         </button>
         <button class="header-icon-btn" id="settingsBtn" aria-label="الإعدادات والمظهر" title="الإعدادات">
           <svg class="ic" aria-hidden="true"><use href="#ic-settings"></use></svg>
         </button>
         <div class="quick-wrap">
-          <button class="header-icon-btn" id="quickBtn" aria-label="القائمة السريعة" aria-expanded="false" aria-controls="quickPanel" title="الإعدادات والحساب">
-            <svg class="ic" aria-hidden="true"><use href="#ic-menu"></use></svg>
+          <button class="header-icon-btn" id="quickBtn" aria-label="الإعدادات السريعة" aria-expanded="false" aria-controls="quickPanel" title="الإعدادات والحساب">
+            <svg class="ic" aria-hidden="true"><use href="#ic-settings"></use></svg>
           </button>
           <div class="quick-panel" id="quickPanel" hidden>
             <button data-quick="settings"><span class="qp-ico s"><svg class="ic" aria-hidden="true"><use href="#ic-settings"></use></svg></span><span class="qp-txt"><strong>إعدادات الموقع</strong><small>الوضع الليلي، الخط، البيانات</small></span><svg class="ic qp-go" aria-hidden="true"><use href="#ic-arrow-ul"></use></svg></button>
@@ -66,7 +68,7 @@
             <button data-quick="account"><span class="qp-ico a"><svg class="ic" aria-hidden="true"><use href="#ic-users"></use></svg></span><span class="qp-txt"><strong>الحساب</strong><small>تسجيل الدخول وحفظ بياناتك</small></span><svg class="ic qp-go" aria-hidden="true"><use href="#ic-arrow-ul"></use></svg></button>
           </div>
         </div>
-        <button class="menu-button" id="menuButton" aria-label="فتح القائمة"><svg class="ic" aria-hidden="true"><use href="#ic-menu"></use></svg></button>
+        <button class="menu-button" id="menuButton" aria-label="كل أقسام الموقع" title="افتح كل أقسام لُغتي"><svg class="ic" aria-hidden="true"><use href="#ic-menu"></use></svg><span class="menu-button-label">الأقسام</span></button>
       </div>
     </div>
   </header>
@@ -74,16 +76,16 @@
   <main class="page-main">
 <section class="hero container" aria-labelledby="heroTitle">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="eyebrow-dot"></span> تعلّم لغة العالم، بطريقتك</div>
-        <h1 id="heroTitle">كل كلمة تفتح لك<br><em>عالماً جديداً<span class="period">.</span></em></h1>
-        <p class="hero-description">قاموس إنجليزي–عربي يأخذك أبعد من الترجمة: أكثر من ١٤٠٠٠ كلمة ومصطلح في ٦٣ مجالاً، وأكثر من ٧٥٠ تعبيراً يومياً في ٧٩ باباً، و٩٠ قاعدة مشروحة — مع نطق أمريكي وبريطاني بسرعات متعددة، وبحث فوري بالعربية أو الإنجليزية.</p>
+        <div class="eyebrow"><span class="eyebrow-dot"></span> قاموس عربي–إنجليزي ومساحة تعلّم متكاملة</div>
+        <h1 id="heroTitle">عبّر بالإنجليزية<br><em>بثقة ووضوح<span class="period">.</span></em></h1>
+        <p class="hero-description">اعثر على المعنى في سياقه، واستمع للنطق، وتعلّم استخدام الكلمة — كل ذلك في تجربة واحدة صُممت للمتعلّم العربي.</p>
         <div class="hero-search-wrap">
           <div class="hero-search" dir="ltr">
             <span class="search-icon"><svg class="ic" aria-hidden="true"><use href="#ic-search"></use></svg></span>
             <input id="searchInput" dir="rtl" type="search" placeholder="ابحث عن كلمة بالإنجليزية أو العربية..." autocomplete="off" aria-label="ابحث عن كلمة" />
             <button id="searchButton" class="search-button">ابحث <svg class="ic" aria-hidden="true"><use href="#ic-arrow-ur"></use></svg></button>
           </div>
-          <div id="searchSuggestions" class="search-suggestions" hidden></div>
+          <div id="searchSuggestions" class="search-suggestions" role="listbox" aria-label="اقتراحات البحث" hidden></div>
         </div>
         <div class="popular-searches"><span>جرّب البحث:</span><button data-search="Inspiration">Inspiration</button><button data-search="Technology">Technology</button><button data-search="Negotiation">Negotiation</button><button data-search="Entropy">Entropy</button></div>
       </div>
@@ -98,6 +100,12 @@
         </div>
         <div class="visual-caption">EXPLORE MORE. LEARN EVERY DAY.</div>
       </div>
+    </section>
+    <section class="home-proof container" aria-label="محتوى لُغتي">
+      <div class="home-proof-item"><strong>١٤٬٠٠٠+</strong><span>كلمة ومصطلح</span></div>
+      <div class="home-proof-item"><strong>٦٣</strong><span>مجالاً منظّماً</span></div>
+      <div class="home-proof-item"><strong>٧٩</strong><span>باباً للتعبيرات</span></div>
+      <div class="home-proof-item"><strong>٩٠</strong><span>قاعدة مشروحة</span></div>
     </section>
 <section id="categories" class="section container categories-section">
       <div class="section-heading compact-heading">
@@ -156,13 +164,14 @@
       <a class="home-tile" href="words.html"><span class="ht-ico">📖</span><strong>الكلمات</strong><small>أكثر من ١٤ ألف كلمة في ٦٣ مجالاً</small></a>
       <a class="home-tile" href="expressions.html"><span class="ht-ico">💬</span><strong>التعبيرات</strong><small>أكثر من ٧٥٠ تعبيراً يومياً</small></a>
       <a class="home-tile" href="grammar.html"><span class="ht-ico">🧩</span><strong>القواعد</strong><small>٩٠ قاعدة مشروحة بالأمثلة</small></a>
+      <a class="home-tile" href="learning.html"><span class="ht-ico">🎓</span><strong>مركز التعلّم</strong><small>مستويات CEFR ومسار PTE Academic</small></a>
 <a class="home-tile" href="speech.html"><span class="ht-ico">🎤</span><strong>تدريب النطق</strong><small>مايك يسمعك ويقيّمك</small></a>
       <a class="home-tile" href="saved.html"><span class="ht-ico">❤️</span><strong>مكتبتي</strong><small>كل اللي حفظته + استماع واختبار كتابة</small></a>
     </section>
 
   </main>
 
-  <footer class="footer"><div class="container footer-inner"><a href="index.html" class="footer-brand"><span class="brand-symbol">L<span>.</span></span><span>لُغتي</span></a><p>مساحة صغيرة لكلمات تأخذك بعيداً.</p><span class="footer-note">صُنع بحب للتعلّم &nbsp; · &nbsp; ٢٠٢٦</span></div></footer>
+  <footer class="footer"><div class="container footer-inner"><a href="index.html" class="footer-brand"><img class="brand-symbol" src="brand-mark.svg" alt="" width="36" height="36"><span>لُغتي</span></a><p>مساحة صغيرة لكلمات تأخذك بعيداً.</p><span class="footer-note">صُنع بحب للتعلّم &nbsp; · &nbsp; ٢٠٢٦</span></div></footer>
 
   <!-- مدرّب النطق المنبثق -->
   <div class="modal-backdrop mic-coach-backdrop" id="micCoachModal" hidden>
@@ -183,7 +192,6 @@
           <span id="micCoachWord" class="mc-word" lang="en">—</span>
           <span id="micCoachBest" class="mc-best"></span>
         </div>
-        <span class="mc-ipa" id="micCoachIpa" hidden></span>
         <p class="mc-ar" id="micCoachWordAr"></p>
       </div>
 
@@ -229,12 +237,12 @@
         <div class="settings-pane active" data-pane="general">
           <label class="set-row"><span><strong>الوضع الليلي</strong><small>مظهر غامق مريح للعين</small></span><input type="checkbox" class="switch" data-setting="dark"></label>
           <label class="set-row"><span><strong>تقليل الحركة</strong><small>إيقاف الأنيميشن لو بتحس بالدوار</small></span><input type="checkbox" class="switch" data-setting="reduceMotion"></label>
-          <label class="set-row"><span><strong>حجم الخط</strong><small>كبّر أو صغّر نص الموقع</small></span>
+          <label class="set-row"><span><strong>حجم النص والواجهة</strong><small>يكبّر النص والعناصر مع الحفاظ على التخطيط</small></span>
             <select class="set-select" data-setting="fontSize"><option value="sm">صغير</option><option value="md">عادي</option><option value="lg">كبير</option><option value="xl">كبير جداً</option></select></label>
           <label class="set-row"><span><strong>لهجة النطق</strong><small>أمريكي أو بريطاني</small></span>
             <select class="set-select" data-setting="accent"><option value="US">🇺🇸 أمريكي</option><option value="UK">🇬🇧 بريطاني</option></select></label>
-          <label class="set-row"><span><strong>لغة الواجهة</strong><small>عربي أو إنجليزي</small></span>
-            <select class="set-select" data-setting="lang"><option value="ar">العربية</option><option value="en">English</option></select></label>
+          <label class="set-row"><span><strong>اتجاه العرض</strong><small>من اليمين إلى اليسار أو العكس</small></span>
+            <select class="set-select" data-setting="lang"><option value="ar">يمين ← يسار</option><option value="en">يسار → يمين</option></select></label>
         </div>
         <div class="settings-pane" data-pane="look">
           <div class="set-block"><strong>لون الهوية</strong><small>غيّر لون الموقع الأساسي</small>

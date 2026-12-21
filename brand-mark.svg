@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" role="img" aria-labelledby="title">
+  <title id="title">علامة لُغتي</title>
+  <defs>
+    <linearGradient id="bg" x1="8" y1="5" x2="58" y2="61" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#28685A"/>
+      <stop offset="1" stop-color="#0D3432"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="39" y1="14" x2="51" y2="30" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F2D49B"/>
+      <stop offset="1" stop-color="#D39A5D"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="19" fill="url(#bg)"/>
+  <path d="M17 20.5c0-3.6 2.9-6.5 6.5-6.5H41c3.6 0 6.5 2.9 6.5 6.5v15c0 3.6-2.9 6.5-6.5 6.5H29l-10 7v-9.2a6.5 6.5 0 0 1-2-4.7v-14.6Z" stroke="#E6F0E9" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M31 20v10.8c0 5.5-3.8 9.3-10.7 11.4" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M25 42.6c5.1-.6 9.2.2 13.2 2.2" stroke="#9EC4AD" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="39.5" cy="21" r="2.5" fill="url(#gold)"/>
+  <path d="M42 26.5v4M46.8 25v7" stroke="url(#gold)" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

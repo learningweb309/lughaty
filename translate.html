@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#f8f7f3" />
+  <meta name="theme-color" content="#F6F4EC" />
   <title>الترجمة الاحترافية | لُغتي</title>
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="expressions.css" />
@@ -11,11 +11,13 @@
   <link rel="stylesheet" href="enhancements.css" />
   <link rel="stylesheet" href="brand.css" />
   <link rel="stylesheet" href="translate.css" />
+  <link rel="icon" type="image/svg+xml" href="brand-mark.svg">
+  <link rel="stylesheet" href="identity.css">
 </head>
 <body class="tr-page">
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="لُغتي - الرئيسية"><span class="brand-symbol">L<span>.</span></span><span class="brand-name">لُغتي<span class="brand-sub">قاموسك الأقرب إليك</span></span></a>
+      <a class="brand" href="index.html" aria-label="لُغتي - الرئيسية"><img class="brand-symbol" src="brand-mark.svg" alt="" width="46" height="46"><span class="brand-name">لُغتي<span class="brand-sub">قاموسك الأقرب إليك</span></span></a>
       <nav class="main-nav" aria-label="التنقل الرئيسي">
         <a href="index.html" class="nav-link" data-nav="home">الرئيسية</a>
         <a href="translate.html" class="nav-link active" data-nav="translate"><svg class="ic nav-ic" aria-hidden="true"><use href="#ic-translate"></use></svg> ترجمة</a>
@@ -23,20 +25,21 @@
         <a href="words.html" class="nav-link" data-nav="words">الكلمات</a>
         <a href="verbs.html" class="nav-link" data-nav="verbs">الأفعال</a>
         <a href="expressions.html" class="nav-link" data-nav="expressions">التعبيرات</a>
-        <a href="grammar.html" class="nav-link" data-nav="grammar">القواعد</a>
+        <a href="grammar.html" class="nav-link" data-nav="grammar">القواعد</a> <a href="learning.html" class="nav-link" data-nav="learning">مركز التعلّم</a>
 <a href="speech.html" class="nav-link" data-nav="speech">تدريب النطق</a>
         <a href="saved.html" class="nav-link" data-nav="saved">مكتبتي</a>
       </nav>
       <div class="header-actions">
+        <button class="header-icon-btn" id="settingsBtn" aria-label="الإعدادات والمظهر" title="الإعدادات"><svg class="ic" aria-hidden="true"><use href="#ic-settings"></use></svg></button>
         <button class="accent-toggle" id="accentToggle" aria-label="تبديل اللهجة" title="اللهجة">
           <span class="accent-flag" data-accent-flag>US</span>
           <span class="accent-label">اللهجة</span>
         </button>
         <button class="header-fav" id="headerFav" aria-label="المحفوظات">
           <svg class="ic" aria-hidden="true"><use href="#ic-heart"></use></svg>
-          <span>المحفوظات</span><span class="fav-count" id="favCount">٠</span>
+          <span>مكتبتي</span><span class="fav-count" id="favCount">٠</span>
         </button>
-        <button class="menu-button" id="menuButton" aria-label="فتح القائمة"><svg class="ic" aria-hidden="true"><use href="#ic-menu"></use></svg></button>
+        <button class="menu-button" id="menuButton" aria-label="كل أقسام الموقع" title="افتح كل أقسام لُغتي"><svg class="ic" aria-hidden="true"><use href="#ic-menu"></use></svg><span class="menu-button-label">الأقسام</span></button>
       </div>
     </div>
   </header>
@@ -148,7 +151,7 @@
     </section>
   </main>
 
-  <footer class="footer"><div class="container footer-inner"><a href="index.html" class="footer-brand"><span class="brand-symbol">L<span>.</span></span><span>لُغتي</span></a><p>مساحة صغيرة لكلمات تأخذك بعيداً.</p><span class="footer-note">صُنع بحب للتعلّم &nbsp; · &nbsp; ٢٠٢٦</span></div></footer>
+  <footer class="footer"><div class="container footer-inner"><a href="index.html" class="footer-brand"><img class="brand-symbol" src="brand-mark.svg" alt="" width="36" height="36"><span>لُغتي</span></a><p>مساحة صغيرة لكلمات تأخذك بعيداً.</p><span class="footer-note">صُنع بحب للتعلّم &nbsp; · &nbsp; ٢٠٢٦</span></div></footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -157,6 +160,7 @@
   <script src="translate-cloud.js"></script>
   <script src="data-senses.js"></script>
   <script src="speech.js"></script>
+  <script src="site-preferences.js"></script>
   <script src="translate.js"></script>
 </body>
 </html>
