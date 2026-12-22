@@ -306,16 +306,6 @@ function speak(text, code, rateOverride){
   const base = (rateOverride || SPEEDS[speed].value) * (target === 'UK' ? .97 : 1);
   if(window.LughatySpeech) LughatySpeech.speak(text, ACCENTS[target].lang, base);
   else { const u = new SpeechSynthesisUtterance(text); u.lang = ACCENTS[target].lang; u.rate = Math.min(Math.max(base,.25),2); speechSynthesis.cancel(); speechSynthesis.speak(u); }
-  pulseSpeakers(text);
-}
-
-function pulseSpeakers(text){
-  document.querySelectorAll('[data-speak-word],[data-speak-phrase],[data-speak]').forEach(b => {
-    if((b.dataset.speakText || '') === text){
-      b.classList.add('speaking');
-      setTimeout(() => b.classList.remove('speaking'), 700 / SPEEDS[speed].value);
-    }
-  });
 }
 
 /* --- شريط السرعة (HTML صغير قابل للإعادة) --- */
@@ -1446,8 +1436,10 @@ function setMicScore(pct, verdict, words){
   const v = document.getElementById('micVerdict');
   if(v) v.innerHTML = `<strong>${arabicNumber(Math.round(pct))}%</strong>${escapeHtml(verdict || '')}`;
   const heard = document.getElementById('micHeard');
-  if(heard && words && words.length){
-    heard.innerHTML = words.map(w => `<span class="${w.ok ? 'w-ok' : 'w-bad'}">${escapeHtml(w.w)}</span>`).join(' ');
+  if(heard){
+    heard.innerHTML = words && words.length
+      ? words.map(w => `<span class="${w.ok ? 'w-ok' : 'w-bad'}">${escapeHtml(w.w)}</span>`).join(' ')
+      : `<span class="placeholder">${escapeHtml(verdict || 'بانتظار نتيجة التعرّف على كلامك…')}</span>`;
   }
 }
 
@@ -1524,7 +1516,7 @@ function startMic(){
   rec.interimResults = true;
   rec.continuous = false;
   rec.maxAlternatives = 3;
-  micState.rec = rec; micState.listening = true;
+  micState.rec = rec; micState.listening = true; micState.heard = '';
   if(btn){ btn.classList.add('recording'); btn.setAttribute('aria-pressed','true'); }
   const heardEl = document.getElementById('micHeard');
   if(heardEl) heardEl.innerHTML = `<span class="placeholder">أنا أسمعك… اقرأ الجملة</span>`;
@@ -1544,7 +1536,9 @@ function startMic(){
       'audio-capture':'لا يوجد مايك متاح على هذا الجهاز',
       'network':'التعرّف على الصوت يحتاج اتصال إنترنت'
     };
-    notify(map[e.error] || 'تعذّر التقاط الصوت، حاول مرة أخرى');
+    const message = map[e.error] || 'تعذّر التقاط الصوت، حاول مرة أخرى';
+    setMicScore(0, message, []);
+    notify(message);
   };
   rec.onend = () => {
     micState.listening = false;
