@@ -1,0 +1,16 @@
+{
+  "name": "لُغتي — قاموس إنجليزي عربي",
+  "short_name": "لُغتي",
+  "description": "قاموس إنجليزي عربي مع نطق وتدريب صوتي وقواعد وتعبيرات.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAF6EC",
+  "theme_color": "#06302C",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

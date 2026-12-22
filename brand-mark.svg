@@ -1,19 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" role="img" aria-labelledby="title">
   <title id="title">علامة لُغتي</title>
   <defs>
-    <linearGradient id="bg" x1="8" y1="5" x2="58" y2="61" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#28685A"/>
-      <stop offset="1" stop-color="#0D3432"/>
+    <linearGradient id="bg" x1="6" y1="4" x2="58" y2="62" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#16A583"/>
+      <stop offset=".55" stop-color="#0B5A4D"/>
+      <stop offset="1" stop-color="#052A27"/>
     </linearGradient>
-    <linearGradient id="gold" x1="39" y1="14" x2="51" y2="30" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#F2D49B"/>
-      <stop offset="1" stop-color="#D39A5D"/>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(18 10) rotate(50) scale(52)">
+      <stop stop-color="#fff" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="39" y1="14" x2="51" y2="32" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE2A3"/>
+      <stop offset="1" stop-color="#F0A63A"/>
     </linearGradient>
   </defs>
   <rect x="2" y="2" width="60" height="60" rx="19" fill="url(#bg)"/>
-  <path d="M17 20.5c0-3.6 2.9-6.5 6.5-6.5H41c3.6 0 6.5 2.9 6.5 6.5v15c0 3.6-2.9 6.5-6.5 6.5H29l-10 7v-9.2a6.5 6.5 0 0 1-2-4.7v-14.6Z" stroke="#E6F0E9" stroke-width="2.4" stroke-linejoin="round"/>
-  <path d="M31 20v10.8c0 5.5-3.8 9.3-10.7 11.4" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>
-  <path d="M25 42.6c5.1-.6 9.2.2 13.2 2.2" stroke="#9EC4AD" stroke-width="3.2" stroke-linecap="round"/>
-  <circle cx="39.5" cy="21" r="2.5" fill="url(#gold)"/>
-  <path d="M42 26.5v4M46.8 25v7" stroke="url(#gold)" stroke-width="2.2" stroke-linecap="round"/>
+  <rect x="2" y="2" width="60" height="60" rx="19" fill="url(#glow)"/>
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="18.25" stroke="#fff" stroke-opacity=".18" stroke-width="1.5"/>
+  <path d="M17 20.5c0-3.6 2.9-6.5 6.5-6.5H41c3.6 0 6.5 2.9 6.5 6.5v15c0 3.6-2.9 6.5-6.5 6.5H29l-10 7v-9.2a6.5 6.5 0 0 1-2-4.7v-14.6Z" stroke="#DFF5EA" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M31 20v10.8c0 5.5-3.8 9.3-10.7 11.4" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M25 42.6c5.1-.6 9.2.2 13.2 2.2" stroke="#8FE0BF" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="39.5" cy="21" r="2.7" fill="url(#gold)"/>
+  <path d="M42 26.5v4M46.8 25v7" stroke="url(#gold)" stroke-width="2.3" stroke-linecap="round"/>
 </svg>
