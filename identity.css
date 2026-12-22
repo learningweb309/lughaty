@@ -546,3 +546,83 @@ html.dark-mode body input::placeholder,html.dark-mode body textarea::placeholder
 :is(.lc-say,.sa-btn,.mini-speak,.phrase-audio,.rule-hear,.normal-speed,.slow-speed):focus-visible,
 :is(.lc-say,.sa-btn,.mini-speak,.phrase-audio,.rule-hear,.normal-speed,.slow-speed):active{transform:none!important}
 .lc-terms .lc-say,.lc-terms .lc-say:hover,.lc-terms .lc-say:focus,.lc-terms .lc-say:focus-visible,.lc-terms .lc-say:active{transform:translateY(-50%)!important}
+
+/* High-contrast audio controls on the dark card surfaces. */
+html.dark-mode :is(.sa-btn,.mini-speak,.phrase-audio,.rule-hear,.normal-speed,.slow-speed,.lc-say){
+  color:#EAF5ED!important;
+  background-color:#20382D!important;
+  border-color:#52735D!important;
+  -webkit-text-fill-color:#EAF5ED;
+}
+html.dark-mode .word-card-audio :is(.word-accent-audio,.mini-speak){
+  color:#F1F8F3!important;
+  background-color:#20382D!important;
+  border-color:#63836D!important;
+  -webkit-text-fill-color:#F1F8F3;
+}
+html.dark-mode :is(.sa-btn.sa-slow,.slow-speed){
+  color:#DDF3FF!important;background-color:#203642!important;border-color:#5A8092!important;-webkit-text-fill-color:#DDF3FF;
+}
+html.dark-mode :is(.sa-btn.sa-fast,.fast-speed){
+  color:#FFEAD2!important;background-color:#403321!important;border-color:#8C6B43!important;-webkit-text-fill-color:#FFEAD2;
+}
+html.dark-mode :is(.sa-btn,.mini-speak,.phrase-audio,.rule-hear,.normal-speed,.slow-speed,.lc-say):hover{filter:brightness(1.14)}
+html.dark-mode :is(.sa-btn,.mini-speak,.phrase-audio,.rule-hear,.normal-speed,.slow-speed,.lc-say):focus-visible{outline:2px solid #B7E3C3!important;outline-offset:2px!important}
+html.dark-mode :is(.sa-btn.speaking,.mini-speak.speaking,.phrase-audio.speaking,.rule-hear.speaking,.normal-speed.speaking,.slow-speed.speaking,.lc-say.speaking){
+  color:#FFFFFF!important;background-color:#2F7459!important;border-color:#9AD0A9!important;-webkit-text-fill-color:#FFFFFF;
+}
+html.dark-mode :is(.sa-btn,.mini-speak,.phrase-audio,.rule-hear,.normal-speed,.slow-speed,.lc-say) .ic{color:currentColor!important;stroke:currentColor!important;opacity:1!important}
+
+/* Expression-card art and labels use a deep jade palette in dark mode. */
+html.dark-mode .phrase-card{background:linear-gradient(160deg,#172923,#14231E)!important;border-color:#2F493D!important;color:#EAF3ED;box-shadow:0 10px 26px rgba(0,0,0,.22)}
+html.dark-mode .phrase-card:hover{border-color:#638C70!important;box-shadow:0 15px 34px rgba(0,0,0,.3),0 0 0 1px rgba(123,197,146,.12)}
+html.dark-mode .phrase-art{background:linear-gradient(112deg,#1B342B 0%,#20382E 58%,#342F23 100%)!important;color:#D7F0DF}
+html.dark-mode .phrase-art:after{opacity:.32;background:radial-gradient(80px 60px at 15% 110%,rgba(99,191,135,.27),transparent 72%),radial-gradient(90px 80px at 88% -35%,rgba(218,173,96,.19),transparent 72%)}
+html.dark-mode .phrase-art .pa-wave i{background:linear-gradient(180deg,#A7E6B9,#D7B46C);box-shadow:0 0 8px rgba(126,215,158,.2)}
+html.dark-mode .phrase-card:before{color:rgba(157,208,174,.16)}
+html.dark-mode .phrase-card .phrase-tag{color:#D9EBDD!important;background:#20392E!important;border:1px solid #3B5946}
+html.dark-mode .phrase-card .heart-btn{background:#20382D;border:1px solid #45654F;color:#D9EBDD}
+html.dark-mode .phrase-card .heart-btn:hover,html.dark-mode .phrase-card .heart-btn.saved{color:#FFB4A7;border-color:#9B655E}
+html.dark-mode .phrase-en{color:#F1F7F3!important}
+html.dark-mode .phrase-ar{color:#C7D8CD!important}
+html.dark-mode .phrase-card-bottom{border-color:#354A3F!important}
+html.dark-mode .phrase-more{color:#B8CBBE!important}
+html.dark-mode .phrase-card .num-badge,html.dark-mode .phrase-card .item-num{background:#233D31;color:#DCEFE1;border-color:#486650}
+html.dark-mode .phrase-card:hover .phrase-art .pa-emoji{filter:drop-shadow(0 3px 10px rgba(145,226,174,.24));transform:translateY(-1px) rotate(-4deg) scale(1.06)}
+html.dark-mode :is(.load-more,.mc-btn){color:#F1F8F3!important;background:#245A48!important;border:1px solid #5C9B75!important;-webkit-text-fill-color:#F1F8F3;box-shadow:0 5px 16px rgba(0,0,0,.2)}
+html.dark-mode :is(.load-more,.mc-btn):hover{color:#FFFFFF!important;background:#2D7056!important;border-color:#8BC79C!important}
+html.dark-mode :is(.load-more,.mc-btn):focus-visible{outline:2px solid #B7E3C3!important;outline-offset:3px!important}
+html.dark-mode .load-more span,html.dark-mode .load-more .ic{color:inherit!important;opacity:1!important}
+
+/* A richer, calmer card surface and legible text in night mode. */
+html.dark-mode .word-card{background:linear-gradient(145deg,#172923,#14231E)!important;border-color:#2F493D!important;box-shadow:0 11px 28px rgba(0,0,0,.22)}
+html.dark-mode .word-card:hover{border-color:#638C70!important;box-shadow:0 15px 34px rgba(0,0,0,.3),0 0 0 1px rgba(123,197,146,.12)}
+html.dark-mode .word-card:before{opacity:.24!important;filter:saturate(.7)}
+html.dark-mode .word-card:hover:before{opacity:.38!important}
+html.dark-mode .word-en{color:#F1F7F3}
+html.dark-mode .word-ar{color:#C8E5D1}
+html.dark-mode .word-card-bottom,html.dark-mode .word-card-audio{border-color:#354A3F}
+html.dark-mode .word-phonetic,html.dark-mode .word-tag{color:#B2C5B9}
+html.dark-mode .word-tag{background:#21372D;border:1px solid #355142}
+html.dark-mode .word-emoji{background:linear-gradient(155deg,#F6FAF6,#DDE8DE);box-shadow:0 5px 16px rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.75)}
+
+/* Motion language: cards enter softly; every functional icon responds to hover/tap. */
+@keyframes lughatyCardEnter{from{opacity:0;translate:0 10px;scale:.992}to{opacity:1;translate:0 0;scale:1}}
+@keyframes lughatyIconNudge{0%{transform:scale(1) rotate(0)}55%{transform:scale(1.16) rotate(-9deg)}100%{transform:scale(1.08) rotate(-5deg)}}
+@keyframes lughatyHeartBeat{0%,100%{transform:scale(1)}35%{transform:scale(1.22)}65%{transform:scale(.96)}}
+@keyframes lughatySpeakingPulse{0%,100%{box-shadow:0 0 0 0 rgba(97,201,146,.1)}50%{box-shadow:0 0 0 4px rgba(97,201,146,.22)}}
+#wordGrid>.word-card{animation:lughatyCardEnter .46s var(--brand-ease) both}
+#wordGrid>.word-card:nth-child(2){animation-delay:35ms}#wordGrid>.word-card:nth-child(3){animation-delay:70ms}#wordGrid>.word-card:nth-child(4){animation-delay:105ms}#wordGrid>.word-card:nth-child(5){animation-delay:140ms}#wordGrid>.word-card:nth-child(6){animation-delay:175ms}#wordGrid>.word-card:nth-child(7){animation-delay:210ms}#wordGrid>.word-card:nth-child(8){animation-delay:245ms}
+:is(button,a,[role="button"]):is(:hover,:focus-visible) .ic,
+:is(button,a,[role="button"]):is(:hover,:focus-visible) svg:not(.ic){animation:lughatyIconNudge .34s var(--brand-ease) both}
+:is(button,a,[role="button"]):active .ic{transform:scale(.88)}
+.word-card:hover .word-emoji,.category-card:hover .category-top,.word-card:focus-within .word-emoji{animation:lughatyIconNudge .4s var(--brand-ease) both}
+.heart-btn:hover .ic,.heart-btn.saved .ic{animation:lughatyHeartBeat .42s ease both}
+:is(.sa-btn,.mini-speak,.phrase-audio,.rule-hear,.normal-speed,.slow-speed,.lc-say).speaking{animation:lughatySpeakingPulse 1.05s ease-in-out infinite}
+.lughaty-speech-token.is-current{border-radius:.24em;padding-inline:.06em;animation:lughatyWordFocus .82s ease-in-out infinite alternate}
+@keyframes lughatyWordFocus{from{box-shadow:0 0 0 1px rgba(45,126,86,.18)}to{box-shadow:0 0 0 4px rgba(45,126,86,.3)}}
+html.dark-mode .lughaty-speech-token.is-current{background:#9BE5B7;color:#123523;box-shadow:0 0 0 2px rgba(111,224,157,.25)}
+@media(prefers-reduced-motion:reduce){
+  .word-grid>.word-card{animation:none!important}
+  :is(button,a,[role="button"]):is(:hover,:focus-visible) .ic,:is(button,a,[role="button"]):is(:hover,:focus-visible) svg:not(.ic),.heart-btn:hover .ic,.heart-btn.saved .ic,:is(.sa-btn,.mini-speak,.phrase-audio,.rule-hear,.normal-speed,.slow-speed,.lc-say).speaking,.lughaty-speech-token.is-current{animation:none!important}
+}
