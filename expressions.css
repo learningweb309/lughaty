@@ -15,13 +15,13 @@
 .phrase-toolbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:16px;flex-wrap:wrap}
 .phrase-search{display:flex;align-items:center;gap:0;background:#fff;border:1px solid #e6ebe6;border-radius:12px;padding:5px 5px 5px 14px;min-width:min(460px,100%);flex:1;max-width:520px;transition:.2s}
 .phrase-search:focus-within{border-color:#bcd4c6;box-shadow:0 8px 24px rgba(36,69,58,.08)}
-.phrase-search .search-icon{display:grid;place-items:center;color:#8b9c98;margin-left:10px}
+.phrase-search .search-icon{display:grid;place-items:center;color:var(--lx-soft);margin-left:10px}
 .phrase-search .search-icon svg{width:17px;height:17px}
 .phrase-search input{flex:1;border:0;outline:0;background:transparent;padding:10px 4px;font-size:13.5px;color:#1d3c3b;min-width:0}
-.phrase-search input::placeholder{color:#a4b2ae}
+.phrase-search input::placeholder{color:var(--lx-soft)}
 .phrase-search-btn{background:#edf3ee;border:0;border-radius:8px;color:#25524c;font-size:12.5px;font-weight:700;padding:9px 16px;transition:.18s}
 .phrase-search-btn:hover{background:#dfeae1}
-.phrase-count{font-size:12px;color:#8a9997;font-weight:600}
+.phrase-count{font-size:12px;color:var(--lx-soft);font-weight:600}
 
 /* --- شبكة التعبيرات --- */
 .phrase-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -35,12 +35,12 @@
 .phrase-card-bottom{margin-top:auto;padding-top:14px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #f2f4f0}
 .phrase-audio{font-size:11.5px;font-weight:700;color:#3f6b5c;background:#f0f6f1;border-radius:7px;padding:5px 10px;transition:.18s}
 .phrase-audio:hover{background:#e2eee5}
-.phrase-more{font-size:11px;color:#a4b0ab;font-weight:600}
+.phrase-more{font-size:11px;color:var(--lx-soft);font-weight:600}
 
 /* --- نافذة التعبير --- */
 .phrase-modal{width:min(560px,100%)}
 .phrase-modal-body{padding:34px 30px 30px}
-.phrase-modal .modal-category{display:inline-block;font-size:11px;font-weight:700;color:#7c8f89;letter-spacing:.4px;margin-bottom:14px}
+.phrase-modal .modal-category{display:inline-block;font-size:11px;font-weight:700;color:var(--lx-soft);letter-spacing:.4px;margin-bottom:14px}
 .phrase-title{font-size:22px;line-height:1.45;letter-spacing:-.3px}
 .phrase-modal .translation-box{margin-top:20px}
 .phrase-modal .round-action{flex:0 0 auto}
@@ -105,11 +105,11 @@
 .words-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid #e8eee9;border-radius:14px;padding:10px 12px;margin-bottom:16px;box-shadow:0 3px 12px rgba(29,52,53,.04)}
 .select-wrap{position:relative;display:inline-flex;align-items:center;gap:9px;background:#f7faf6;border:1px solid #e5ece5;border-radius:10px;padding:6px 12px;min-width:230px;cursor:pointer;transition:.18s}
 .select-wrap:hover{border-color:#c9dccd;background:#f2f7f1}
-.select-label{font-size:11px;color:#8b9d96;font-weight:700;white-space:nowrap}
+.select-label{font-size:11px;color:var(--lx-soft);font-weight:700;white-space:nowrap}
 .category-select{appearance:none;-webkit-appearance:none;border:0;background:transparent;font:700 12.5px 'IBM Plex Sans Arabic',sans-serif;color:#20463f;padding:4px 0;padding-left:20px;width:100%;cursor:pointer;outline:none}
-.select-chevron{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:#8ba59a;pointer-events:none}
+.select-chevron{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--lx-soft);pointer-events:none}
 .words-toolbar .words-controls{margin:0;display:inline-flex;gap:6px}
-.words-count{margin-inline-start:auto;font-size:11.5px;color:#93a49e;font-weight:600;white-space:nowrap}
+.words-count{margin-inline-start:auto;font-size:11.5px;color:var(--lx-soft);font-weight:600;white-space:nowrap}
 
 /* أشرطة أدوات موحّدة لباقي الأقسام */
 .phrase-toolbar{background:#fff;border:1px solid #e8eee9;border-radius:14px;padding:10px 12px;box-shadow:0 3px 12px rgba(29,52,53,.04);margin-bottom:14px}

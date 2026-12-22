@@ -2251,18 +2251,20 @@ function applyData(d){
   renderSaved(); renderWords(); renderPhrases(); renderGrammar(); 
   document.getElementById('favCount').textContent = arabicNumber(saved.size);
 }
-function signIn(provider, name){
-  const id = provider + ':' + (name || 'user').trim().toLowerCase().replace(/\s+/g,'-');
+function signIn(provider, name, extra){
+  extra = extra || {};
+  const id = provider + ':' + (extra.email || name || 'user').trim().toLowerCase().replace(/\s+/g,'-');
   const accs = loadAccounts();
   const wasGuest = !currentUser();
   if(!accs[id]){
     // زائر بيعمل حساب أول مرة → ننقل بياناته الحالية للحساب
     // أما لو داخل بحساب تاني وبيعمل حساب جديد → يبدأ فاضي وبيانات كل حساب مستقلة
     const fresh = { saved:[], phrases:[], rules:[], mic:{}, settings:Object.assign({}, settings) };
-    accs[id] = { provider, name: name || 'مستخدم', data: wasGuest ? snapshotData() : fresh, createdAt: Date.now() };
+    accs[id] = { provider, name: name || 'مستخدم', email: extra.email || '', picture: extra.picture || '', data: wasGuest ? snapshotData() : fresh, createdAt: Date.now() };
     saveAccounts(accs);
     notify(`أهلاً ${name || 'بيك'}! عملنا حسابك — ابدأ احفظ كلماتك وهتتحفظ عليه`);
   }else{
+    if(extra.picture || extra.email){ accs[id].picture = extra.picture || accs[id].picture; accs[id].email = extra.email || accs[id].email; saveAccounts(accs); }
     notify(`أهلاً بعودتك يا ${accs[id].name}`);
   }
   localStorage.setItem(SESSION_KEY, id);
@@ -2276,6 +2278,52 @@ function signOut(){
   notify('خرجت من الحساب — بياناتك محفوظة في الحساب');
 }
 
+/* ===== تسجيل الدخول: جوجل + زائر فقط ===== */
+const LX_GOOGLE_SVG = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>';
+function lxGoogleClientId(){ return (window.LUGHATY_CONFIG && window.LUGHATY_CONFIG.googleClientId || '').trim(); }
+function lxLoginMarkup(){
+  const real = !!lxGoogleClientId();
+  return `<div class="lx-login">
+    <div class="lx-login-hero">
+      <span class="lx-login-logo"><img src="brand-mark.svg" alt="" width="40" height="40"></span>
+      <h3>أهلاً بك في لُغتي</h3>
+      <p>سجّل الدخول بحساب جوجل لتبقى محفوظاتك وتقدّمك وإعداداتك معك على أي جهاز.</p>
+    </div>
+    <ul class="lx-perks">
+      <li><b>❤️</b>محفوظاتك في مكان واحد</li>
+      <li><b>📈</b>تقدّمك في التعلّم</li>
+      <li><b>⚙️</b>إعداداتك على كل جهاز</li>
+    </ul>
+    ${real
+      ? '<div class="lx-gbtn-slot" id="lxGoogleSlot" aria-label="تسجيل الدخول بجوجل"></div>'
+      : '<button class="lx-google" type="button" data-provider="Google">'+LX_GOOGLE_SVG+'<span>المتابعة باستخدام جوجل</span></button>'}
+    <div class="lx-or"><span>أو</span></div>
+    <button class="lx-guest" type="button" data-guest>👤 المتابعة كزائر</button>
+    <p class="lx-note">${real ? 'نستخدم حساب جوجل لتعريفك فقط (الاسم والبريد والصورة). لا نصل إلى أي شيء آخر في حسابك.' : 'وضع تجريبي: الحساب يُحفظ على هذا المتصفح فقط. لتفعيل دخول جوجل الحقيقي ضع Client ID في ملف config.js.'}</p>
+  </div>`;
+}
+function lxMountGoogle(){
+  const id = lxGoogleClientId(); const slot = document.getElementById('lxGoogleSlot');
+  if(!id || !slot) return;
+  const init = () => {
+    try{
+      google.accounts.id.initialize({ client_id:id, callback:(resp)=>{
+        try{
+          const b64 = resp.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');
+          const p = JSON.parse(decodeURIComponent(escape(atob(b64))));
+          signIn('Google', p.name || (p.email||'').split('@')[0] || 'مستخدم', { email:p.email, picture:p.picture });
+          document.getElementById('accountModal').hidden = true; document.body.style.overflow = '';
+        }catch(_){ notify('تعذّر إتمام الدخول بجوجل'); }
+      }});
+      google.accounts.id.renderButton(slot, { theme:'outline', size:'large', shape:'pill', text:'continue_with', locale:'ar', width:300 });
+    }catch(_){ slot.innerHTML = '<p class="lx-note">تعذّر تحميل زر جوجل — تحقق من الاتصال بالإنترنت.</p>'; }
+  };
+  if(window.google && window.google.accounts) return init();
+  const sc = document.createElement('script'); sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true; sc.onload = init;
+  sc.onerror = () => { slot.innerHTML = '<p class="lx-note">تعذّر تحميل زر جوجل — تحقق من الاتصال بالإنترنت.</p>'; };
+  document.head.appendChild(sc);
+}
+
 function renderAccount(){
   const body = document.getElementById('accountBody');
   const u = currentUser();
@@ -2283,7 +2331,7 @@ function renderAccount(){
   const avatar = document.getElementById('accAvatar');
   if(u){
     if(btnName) btnName.textContent = u.name;
-    if(avatar) avatar.textContent = u.provider === 'Google' ? 'G' : u.provider === 'Twitter' ? '𝕏' : u.provider === 'Facebook' ? 'f' : '👤';
+    if(avatar){ if(u.picture){ avatar.innerHTML = '<img class="lx-avatar-img" referrerpolicy="no-referrer" alt="" src="'+escapeHtml(u.picture)+'">'; } else avatar.textContent = u.provider === 'Google' ? 'G' : '👤'; }
   }else{
     if(btnName) btnName.textContent = 'حسابي';
     if(avatar) avatar.textContent = '👤';
@@ -2293,8 +2341,8 @@ function renderAccount(){
   if(u){
     body.innerHTML = `
       <div class="acc-card">
-        <span class="acc-big">${u.provider === 'Google' ? 'G' : u.provider === 'Twitter' ? '𝕏' : u.provider === 'Facebook' ? 'f' : '👤'}</span>
-        <div><strong>${escapeHtml(u.name)}</strong><small>${escapeHtml(u.provider)} · بياناتك محفوظة في الحساب ده بس</small></div>
+        <span class="acc-big">${u.picture ? '<img class="lx-avatar-img" referrerpolicy="no-referrer" alt="" src="'+escapeHtml(u.picture)+'">' : (u.provider === 'Google' ? 'G' : '👤')}</span>
+        <div><strong>${escapeHtml(u.name)}</strong><small>${escapeHtml(u.email || u.provider)} · بياناتك محفوظة في الحساب ده بس</small></div>
       </div>
       <div class="acc-stats">
         <div><strong>${arabicNumber(saved.size)}</strong><span>كلمة</span></div>
@@ -2309,20 +2357,8 @@ function renderAccount(){
       </div>
       <p class="acc-note">كل حساب بيتحفظ له المحفوظات والإعدادات ونتائج النطق لوحده. لو دخلت من جهاز تاني بنفس الحساب هتلاقي بياناتك.</p>`;
   }else{
-    body.innerHTML = `
-      <p class="acc-intro">سجّل دخولك عشان محفوظاتك وإعداداتك تتحفظ في حسابك وتفضل معاك على أي جهاز. لو مش عايز، تقدر تكمل كزائر عادي.</p>
-      <div class="acc-providers">
-        <button class="prov google" data-provider="Google"><span>G</span> الدخول بجوجل</button>
-        <button class="prov twitter" data-provider="Twitter"><span>𝕏</span> الدخول بمنصة 𝕏</button>
-        <button class="prov facebook" data-provider="Facebook"><span>f</span> الدخول بفيسبوك</button>
-      </div>
-      <div class="acc-or"><span>أو</span></div>
-      <form id="accForm" class="acc-form">
-        <input id="accNameInput" type="text" placeholder="اكتب اسمك أو بريدك" autocomplete="name" required>
-        <button class="acc-primary" type="submit">إنشاء حساب / دخول <svg class="ic" aria-hidden="true"><use href="#ic-arrow-ur"></use></svg></button>
-      </form>
-      <button class="acc-ghost wide" data-guest>أكمل كزائر من غير حساب</button>
-      <p class="acc-note">🔒 الدخول الاجتماعي الحقيقي (جوجل/فيسبوك) محتاج مفتاح API من كل منصة، وبيتفعّل لما نرفع الموقع على استضافة. هنا الحساب بيتحفظ محلياً في متصفحك بشكل آمن.</p>`;
+    body.innerHTML = lxLoginMarkup();
+    lxMountGoogle();
   }
 }
 
@@ -2333,10 +2369,11 @@ document.addEventListener('click', e => {
   }
   const prov = e.target.closest('[data-provider]');
   if(prov){
-    const p = prov.dataset.provider;
-    const name = prompt(`اكتب اسمك اللي هيظهر في حساب ${p}:`, '');
-    if(name === null) return;
-    signIn(p, name || 'مستخدم');
+    // وضع تجريبي محلي (لما مفيش Google Client ID في config.js)
+    const email = prompt('اكتب بريد جوجل بتاعك (هيتحفظ على المتصفح ده بس):', '');
+    if(email === null) return;
+    const clean = (email || '').trim();
+    signIn('Google', clean.split('@')[0] || 'مستخدم', { email: clean });
     document.getElementById('accountModal').hidden = true;
     document.body.style.overflow = '';
     return;

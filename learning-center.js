@@ -124,6 +124,67 @@
     else if(t.kind==='order')prompt+=`<div class="pte-order">${t.items.map((o,i)=>`<label><span>${esc(o)}</span><select data-order="${i}" aria-label="ترتيب الجملة ${i+1}">${t.items.map((_,n)=>`<option value="${n}">${n+1}</option>`).join('')}</select></label>`).join('')}</div>`;
     else if(t.kind==='highlight')prompt+=`<p class="pte-highlight-text" lang="en" dir="ltr">${t.display.split(/(\s+)/).map(w=>/^\s+$/.test(w)?w:`<button data-highlight-word="${esc(w.replace(/[.,]/g,''))}">${esc(w)}</button>`).join('')}</p>`;
     prompt+=`<div class="pte-task-actions"><button class="lc-complete" data-pte-check="${t.id}">تحقّق / راجع إجابتك</button><span class="pte-task-feedback" id="pteTaskFeedback" aria-live="polite"></span></div>`;if(t.tip)prompt+=`<details class="pte-tip"><summary>استراتيجية سريعة</summary><p>${esc(t.tip)}</p></details>`;return prompt;}
+
+  /* ===== مركز PTE: واجهة منظّمة (ملخص + مسار بدء + مهارات + أدلة) ===== */
+  function pteStats(){
+    const total=PTE.length,done=PTE.filter(t=>pteProgress[t.id]).length;
+    const by=k=>{const items=PTE.filter(t=>t.section===k);return {total:items.length,done:items.filter(t=>pteProgress[t.id]).length}};
+    return {total,done,pct:total?Math.round(done/total*100):0,sw:by('speaking-writing'),rd:by('reading'),ls:by('listening')};
+  }
+  const ar=n=>Number(n).toLocaleString('ar');
+  function pteHubTop(){
+    const st=pteStats();
+    const skill=(k,ico,title,time,desc,d)=>`<button type="button" class="lx-card lx-skill" data-pte-skill="${k}"><span class="lx-tag">${icon(ico)} ${time}</span><h3>${title}</h3><span class="lx-num">${ar(d.total)} <small style="font-size:13px;color:var(--lx-soft);font-weight:600">مهام</small></span><p>${desc}</p><span class="lx-bar" aria-hidden="true"><i style="width:${d.total?Math.round(d.done/d.total*100):0}%"></i></span><span class="lx-time">أنجزت ${ar(d.done)} من ${ar(d.total)}</span></button>`;
+    return `<section class="lx-hub" aria-label="نظرة عامة على PTE">
+      <div class="lx-card"><div class="lx-hero-row">
+        <div class="lx-ring" style="--p:${st.pct}" role="img" aria-label="التقدّم ${st.pct}٪"><b>${ar(st.pct)}٪</b></div>
+        <div><h3>اختبار PTE Academic — خريطتك للتحضير</h3><p>اختبار حاسوبي يقيس الاستماع والقراءة والتحدث والكتابة معاً، ويُقيَّم بالذكاء الاصطناعي بدرجة من ١٠ إلى ٩٠. هنا تجد تدريباً على كل نوع مهمة، وقاموساً، ومكتبة مراجع، ومحاكاة كاملة.</p></div>
+        <button class="lx-cta" type="button" data-start-mock>ابدأ المحاكاة الكاملة · ٢٢ مهمة</button>
+      </div></div>
+      <ol class="lx-steps" aria-label="كيف تبدأ؟">
+        <li><b>اعرف شكل الاختبار</b><span>راجع الأجزاء الثلاثة وأنواع المهام في الأدلة بالأسفل.</span></li>
+        <li><b>ابدأ بمستوى «تأسيس»</b><span>اختر المستوى من القائمة ثم جرّب كل نوع مهمة مرة واحدة.</span></li>
+        <li><b>ادعم لغتك</b><span>قاموس PTE والمكتبة فيها تلازمات ومفردات وقوالب جاهزة.</span></li>
+        <li><b>اختبر نفسك</b><span>أنهِ المحاكاة الكاملة ثم راجع نقاط ضعفك وكرر التدريب.</span></li>
+      </ol>
+      <div class="lx-hub-grid">
+        ${skill('speaking-writing','mic','التحدث والكتابة','٥٤–٦٧ دقيقة','الجزء الأول: من التعريف بنفسك حتى المقال. يغطي التحدث والكتابة وبعض القراءة والاستماع.',st.sw)}
+        ${skill('reading','book','القراءة','٢٩–٣٠ دقيقة','الجزء الثاني: إكمال الفراغات، ترتيب الفقرات، والاختيار من متعدد.',st.rd)}
+        ${skill('listening','speaker','الاستماع','٣٠–٤٣ دقيقة','الجزء الثالث: تلخيص مسموع، إملاء، إكمال نص، واختيار الإجابات.',st.ls)}
+      </div>
+    </section>`;
+  }
+  function pteHubMore(){
+    return `<section class="lx-hub" aria-label="أدلة PTE" style="margin-top:22px">
+      <details open><summary>شكل الاختبار والدرجات</summary><div>
+        <table class="lx-table"><thead><tr><th>الجزء</th><th>المدة التقريبية</th><th>أهم المهام</th></tr></thead><tbody>
+          <tr><td>١ · التحدث والكتابة</td><td>٥٤–٦٧ دقيقة</td><td>Read Aloud · Repeat Sentence · Describe Image · Re-tell Lecture · Answer Short Question · Summarize Group Discussion · Respond to a Situation · Summarize Written Text · Essay</td></tr>
+          <tr><td>٢ · القراءة</td><td>٢٩–٣٠ دقيقة</td><td>Fill in the Blanks (مشترك وقراءة) · Multiple Choice · Re-order Paragraphs</td></tr>
+          <tr><td>٣ · الاستماع</td><td>٣٠–٤٣ دقيقة</td><td>Summarize Spoken Text · Multiple Choice · Fill in the Blanks · Highlight Summary · Select Missing Word · Highlight Incorrect Words · Write from Dictation</td></tr>
+        </tbody></table>
+        <p style="margin-top:10px">الدرجة الكلية من ١٠ إلى ٩٠، مع درجات منفصلة للاستماع والقراءة والتحدث والكتابة، ودرجات للمهارات المساعدة (النطق، الطلاقة، الإملاء، المفردات، القواعد، تنظيم الكتابة). النتائج تظهر عادةً خلال ٤٨ ساعة. تحقق دائماً من التفاصيل المحدّثة في موقع Pearson الرسمي.</p>
+      </div></details>
+      <details><summary>خطة مذاكرة لمدة ٤ أسابيع</summary><div><div class="lx-week">
+        <div class="lx-card"><span class="lx-tag">الأسبوع ١</span><h4>التأسيس</h4><ul><li>تعرّف على كل نوع مهمة</li><li>مستوى «تأسيس» يومياً (٢–٣ مهام)</li><li>١٥ دقيقة قاموس PTE</li></ul></div>
+        <div class="lx-card"><span class="lx-tag">الأسبوع ٢</span><h4>بناء المهارة</h4><ul><li>مستوى «متوسط»</li><li>قوالب Describe Image وEssay</li><li>تدريب نطق بالمايك يومياً</li></ul></div>
+        <div class="lx-card"><span class="lx-tag">الأسبوع ٣</span><h4>رفع السرعة</h4><ul><li>مستوى «متقدم»</li><li>إملاء واستماع يومياً</li><li>مراجعة التلازمات والقواعد</li></ul></div>
+        <div class="lx-card"><span class="lx-tag">الأسبوع ٤</span><h4>محاكاة ومراجعة</h4><ul><li>محاكاة كاملة مرتين</li><li>راجع أخطاءك المتكررة</li><li>نوم كافٍ قبل الاختبار</li></ul></div>
+      </div></div></details>
+      <details><summary>نصائح سريعة لكل مهارة</summary><div><div class="lx-hub-grid">
+        <div class="lx-card"><h4>🎙️ التحدث</h4><ul><li>تكلّم بإيقاع ثابت ولا تتوقف لتصحّح نفسك.</li><li>في Describe Image: مقدمة، أبرز ٢–٣ نقاط، ثم خاتمة.</li><li>في Repeat Sentence: كرّر المعنى بنفس النغمة ولا تحفظ كلمة كلمة.</li></ul></div>
+        <div class="lx-card"><h4>✍️ الكتابة</h4><ul><li>Summarize Written Text: جملة واحدة (٥–٧٥ كلمة) تنتهي بنقطة واحدة.</li><li>Essay: ٢٠٠–٣٠٠ كلمة بمقدمة وفقرتين وخاتمة.</li><li>راجع الإملاء وعلامات الترقيم قبل الإرسال.</li></ul></div>
+        <div class="lx-card"><h4>📖 القراءة</h4><ul><li>في Re-order: ابحث عن جملة الافتتاح ثم روابط الربط.</li><li>في الفراغات: انظر للقواعد والتلازمات حول الفراغ.</li><li>لا تقضِ وقتاً طويلاً على سؤال واحد.</li></ul></div>
+        <div class="lx-card"><h4>🎧 الاستماع</h4><ul><li>دوّن كلمات مفتاحية أثناء التسجيل.</li><li>في Highlight Incorrect Words: تابع النص بعينك أثناء السماع.</li><li>في الإملاء: كل كلمة صحيحة تُحسب، فاكتب كل ما تسمعه.</li></ul></div>
+        <div class="lx-card"><h4>🧠 المفردات</h4><ul><li>احفظ الكلمات الأكاديمية ضمن تلازمات لا منفردة.</li><li>استخدم قاموس PTE وصفحة «المكتبة» للمراجعة.</li><li>راجع المحفوظات كل يوم ١٠ دقائق.</li></ul></div>
+        <div class="lx-card"><h4>⏱️ إدارة الوقت</h4><ul><li>تدرّب دائماً بالمؤقت الحقيقي.</li><li>تجاوز السؤال الصعب وارجع له إن أمكن.</li><li>خذ المحاكاة الكاملة في ظروف الاختبار.</li></ul></div>
+      </div></div></details>
+      <details><summary>أسئلة شائعة</summary><div>
+        <p><b>هل هذا المحتوى رسمي؟</b> لا، هذه مواد تدريبية مستقلة من لُغتي ولا تمثل أسئلة Pearson الحقيقية.</p>
+        <p><b>كم أحتاج من الوقت؟</b> يختلف حسب مستواك، لكن ٤–٦ أسابيع بتدريب يومي كافية لمعظم المتعلمين للتعرف على الشكل وبناء العادة.</p>
+        <p><b>أين يُحفظ تقدّمي؟</b> على هذا الجهاز، وإن سجّلت دخولك فمع حسابك.</p>
+      </div></details>
+    </section>`;
+  }
   function renderPTE(){
     if(pteSkill==='resources'){renderPteResources();return;}
     if(pteSkill==='vocabulary'){renderPTEDictionary();return;}
@@ -132,8 +193,9 @@
     if(!tasks.some(t=>t.id===activeTask))activeTask=tasks[0]?.id||PTE[0].id;
     const task=PTE.find(t=>t.id===activeTask)||PTE[0];
     const mockTasks=PTE_STAGE_TASKS.mock,mockPos=mockTasks.indexOf(task.id);
-    $('#lcPte').innerHTML=`<header class="lc-pte-dashboard"><div><span class="lc-kicker">PTE ACADEMIC · تدريب لُغتي</span><h2>تدريب منظّم حسب المهارة</h2><p>اختر قسماً، ثم مستوى تدريب، وبعدها اختر المهمة التي تريدها.</p></div><div class="lc-pte-dashboard-actions"><span class="pte-progress-chip"><b>${stageTasks().length.toLocaleString('ar')}</b> مهمة في هذا المسار <small>${Object.keys(pteProgress).length.toLocaleString('ar')} مكتملة</small></span><button class="lc-complete pte-start-mock" data-start-mock>ابدأ المحاكاة · ٢٢ مهمة</button></div></header>${pteSkillButtons()}${pteStageDropdown()}${mockActive?`<div class="pte-mock-status"><b>محاكاة تدريبية</b><span>المهمة ${Math.max(1,mockPos+1).toLocaleString('ar')} من ${mockTasks.length.toLocaleString('ar')}</span><div><i style="width:${Math.max(4,((mockPos+1)/mockTasks.length)*100)}%"></i></div></div>`:''}<div class="pte-layout"><nav class="pte-task-list" aria-label="قائمة مهام PTE"><div class="pte-list-heading"><span class="lc-kicker">المهام</span><b>اختر مهمة للتدريب</b><small>يتغير محتوى التدريب عند اختيار مهمة.</small></div><div id="pteTaskList" class="pte-task-items"></div></nav><section class="pte-task-panel"><div class="pte-task-head"><span class="pte-skill">${esc(sectionNames[task.section])} · ${esc(task.skill)} ${pteProgress[task.id]?' · ✓ مكتملة':''}</span><h3>${esc(task.name)}</h3></div>${renderExercise(task)}${mockActive?`<div class="pte-mock-nav"><button data-mock-nav="prev" ${mockPos<=0?'disabled':''}>المهمة السابقة</button><button data-mock-nav="next">${mockPos>=mockTasks.length-1?'إنهاء المحاكاة':'التالي'}</button></div>`:''}</section></div><aside class="lc-official"><b>مراجع Pearson الرسمية</b><a href="https://www.pearsonpte.com/pte-academic/test-format/" target="_blank" rel="noopener">تنسيق الاختبار ↗</a><a href="https://www.pearsonpte.com/pte-academic/test-format/speaking-writing/" target="_blank" rel="noopener">Speaking & Writing ↗</a><a href="https://www.pearsonpte.com/pte-academic/test-format/reading/" target="_blank" rel="noopener">Reading ↗</a><a href="https://www.pearsonpte.com/pte-academic/test-format/listening/" target="_blank" rel="noopener">Listening ↗</a></aside>`;
+    $('#lcPte').innerHTML=`<header class="lc-pte-dashboard"><div><span class="lc-kicker">PTE ACADEMIC · تدريب لُغتي</span><h2>تدريب منظّم حسب المهارة</h2><p>اختر قسماً، ثم مستوى تدريب، وبعدها اختر المهمة التي تريدها.</p></div><div class="lc-pte-dashboard-actions"><span class="pte-progress-chip"><b>${stageTasks().length.toLocaleString('ar')}</b> مهمة في هذا المسار <small>${Object.keys(pteProgress).length.toLocaleString('ar')} مكتملة</small></span><button class="lc-complete pte-start-mock" data-start-mock>ابدأ المحاكاة · ٢٢ مهمة</button></div></header>${(pteSkill==='all'&&!mockActive)?pteHubTop():''}${pteSkillButtons()}${pteStageDropdown()}${mockActive?`<div class="pte-mock-status"><b>محاكاة تدريبية</b><span>المهمة ${Math.max(1,mockPos+1).toLocaleString('ar')} من ${mockTasks.length.toLocaleString('ar')}</span><div><i style="width:${Math.max(4,((mockPos+1)/mockTasks.length)*100)}%"></i></div></div>`:''}<div class="pte-layout"><nav class="pte-task-list" aria-label="قائمة مهام PTE"><div class="pte-list-heading"><span class="lc-kicker">المهام</span><b>اختر مهمة للتدريب</b><small>يتغير محتوى التدريب عند اختيار مهمة.</small></div><div id="pteTaskList" class="pte-task-items"></div></nav><section class="pte-task-panel"><div class="pte-task-head"><span class="pte-skill">${esc(sectionNames[task.section])} · ${esc(task.skill)} ${pteProgress[task.id]?' · ✓ مكتملة':''}</span><h3>${esc(task.name)}</h3></div>${renderExercise(task)}${mockActive?`<div class="pte-mock-nav"><button data-mock-nav="prev" ${mockPos<=0?'disabled':''}>المهمة السابقة</button><button data-mock-nav="next">${mockPos>=mockTasks.length-1?'إنهاء المحاكاة':'التالي'}</button></div>`:''}</section></div>${(pteSkill==='all'&&!mockActive)?pteHubMore():''}<aside class="lc-official"><b>مراجع Pearson الرسمية</b><a href="https://www.pearsonpte.com/pte-academic/test-format/" target="_blank" rel="noopener">تنسيق الاختبار ↗</a><a href="https://www.pearsonpte.com/pte-academic/test-format/speaking-writing/" target="_blank" rel="noopener">Speaking & Writing ↗</a><a href="https://www.pearsonpte.com/pte-academic/test-format/reading/" target="_blank" rel="noopener">Reading ↗</a><a href="https://www.pearsonpte.com/pte-academic/test-format/listening/" target="_blank" rel="noopener">Listening ↗</a></aside>`;
     renderTaskList();renderPteStageList();
+    if($('#lcPte .lx-hub'))$('#lcPte .lc-pte-dashboard')?.remove();
   }
   function changeMode(next){mode=next;document.querySelectorAll('[data-lc-mode]').forEach(x=>{x.classList.toggle('active',x.dataset.lcMode===mode);x.setAttribute('aria-selected',String(x.dataset.lcMode===mode));});$('#lcCefr').hidden=mode!=='cefr';$('#lcPte').hidden=mode!=='pte';}
   document.addEventListener('click',e=>{

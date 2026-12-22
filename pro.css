@@ -415,7 +415,7 @@ input[type=search],input[type=text],textarea{caret-color:var(--brand-gold)}
   background:linear-gradient(135deg,#041F1D,#06302C 55%,#0A4540);
 }
 .footer::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,transparent,#F0A63A,#14A082,transparent)}
-.footer p,.footer-note{color:#9FC4B6}
+.footer p,.footer-note{color:var(--lx-soft)}
 .footer-brand,.footer-brand span{color:#fff;font-family:var(--pro-display);font-weight:800}
 .footer .brand-symbol{box-shadow:0 8px 20px -6px rgba(0,0,0,.6)}
 html.dark-mode .footer{background:linear-gradient(135deg,#050E0D,#08201D)}

@@ -8,7 +8,7 @@
   margin:10px 0 4px;
 }
 .speed-row .speed-label{
-  font-size:11.5px;color:#7b8a86;display:flex;align-items:center;gap:5px;
+  font-size:11.5px;color:var(--lx-soft);display:flex;align-items:center;gap:5px;
 }
 .speed-row .speed-label .ic{width:13px;height:13px}
 .speed-btn{
@@ -24,7 +24,7 @@
 }
 .speed-btn.active .ic{color:#fff}
 .speed-hint{
-  font-size:11px;color:#8b9a95;width:100%;margin-top:-2px;
+  font-size:11px;color:var(--lx-soft);width:100%;margin-top:-2px;
 }
 
 /* أزرار السرعة المصغّرة على البطاقات */
@@ -54,13 +54,13 @@
   font-size:12px;color:#2b5c4e;display:flex;align-items:center;gap:6px;
 }
 .phonetic-block .pr-head strong .ic{width:14px;height:14px}
-.phonetic-block .pr-head small{font-size:11px;color:#8b9a95}
+.phonetic-block .pr-head small{font-size:11px;color:var(--lx-soft)}
 .phonetic-ipa{
   font-family:'Times New Roman',Georgia,serif;
   font-size:20px;color:#1d3b34;direction:ltr;text-align:left;
   letter-spacing:.5px;margin:2px 0 10px;
 }
-.phonetic-ipa .slash{color:#b7c4bd}
+.phonetic-ipa .slash{color:var(--lx-soft)}
 .phonetic-grid{
   display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px;
 }
@@ -76,10 +76,10 @@
   direction:ltr;min-width:26px;text-align:center;flex-shrink:0;
 }
 .phonetic-chip .spell{
-  font-size:10.5px;color:#6d7f79;line-height:1.35;
+  font-size:10.5px;color:var(--lx-soft);line-height:1.35;
 }
 .phonetic-note{
-  margin-top:9px;font-size:11px;color:#8b9a95;line-height:1.6;
+  margin-top:9px;font-size:11px;color:var(--lx-soft);line-height:1.6;
   border-top:1px solid #eef1ec;padding-top:8px;
 }
 .phonetic-legend{margin-top:8px}
@@ -107,7 +107,7 @@
   cursor:pointer;transition:.18s ease;text-align:right;
 }
 .cat-picker-trigger:hover{border-color:#cfdcd2;box-shadow:0 4px 14px rgba(43,92,78,.07)}
-.cat-picker-trigger .cp-label{font-size:11px;color:#8b9a95;flex-shrink:0}
+.cat-picker-trigger .cp-label{font-size:11px;color:var(--lx-soft);flex-shrink:0}
 .cat-picker-trigger .cp-value{
   flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
@@ -115,7 +115,7 @@
   font-size:11px;color:#2b5c4e;background:#eef5ef;border-radius:999px;
   padding:3px 9px;flex-shrink:0;font-weight:700;min-width:32px;text-align:center;
 }
-.cat-picker-trigger .ic{width:14px;height:14px;color:#7b8a86;flex-shrink:0}
+.cat-picker-trigger .ic{width:14px;height:14px;color:var(--lx-soft);flex-shrink:0}
 .cat-picker-trigger[aria-expanded="true"] .select-chevron{transform:rotate(180deg)}
 
 .cat-picker-panel{
@@ -134,7 +134,7 @@
   display:flex;align-items:center;gap:7px;background:#f7f9f6;
   border:1px solid #e8ece6;border-radius:10px;padding:7px 10px;margin-bottom:8px;
 }
-.cp-search .ic{width:14px;height:14px;color:#8b9a95;flex-shrink:0}
+.cp-search .ic{width:14px;height:14px;color:var(--lx-soft);flex-shrink:0}
 .cp-search input{
   border:0;background:transparent;outline:none;flex:1;font-family:inherit;
   font-size:12.5px;color:#33504a;
@@ -157,16 +157,16 @@
 .cp-item .cp-ico .ic{width:13px;height:13px;color:#5c7069}
 .cp-item.active .cp-ico{background:#d7e7da}
 .cp-item .cp-name{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cp-item .cp-num{font-size:10.5px;color:#8b9a95;flex-shrink:0}
-.cp-empty{padding:18px;text-align:center;font-size:12px;color:#8b9a95}
+.cp-item .cp-num{font-size:10.5px;color:var(--lx-soft);flex-shrink:0}
+.cp-empty{padding:18px;text-align:center;font-size:12px;color:var(--lx-soft)}
 .cp-group-label{
-  font-size:10px;color:#a3b0aa;padding:8px 9px 4px;letter-spacing:.3px;
+  font-size:10px;color:var(--lx-soft);padding:8px 9px 4px;letter-spacing:.3px;
 }
 .cp-foot{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
   border-top:1px solid #eef1ec;margin-top:8px;padding-top:8px;flex-wrap:nowrap;
 }
-.cp-foot .cp-total{font-size:10.5px;color:#8b9a95;line-height:1.5;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cp-foot .cp-total{font-size:10.5px;color:var(--lx-soft);line-height:1.5;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cp-foot button{
   border:0;background:#2b5c4e;color:#fff;border-radius:8px;padding:6px 12px;
   font-family:inherit;font-size:11px;cursor:pointer;white-space:nowrap;flex-shrink:0;
@@ -194,7 +194,7 @@
   margin-top:9px;padding-top:9px;border-top:1px dashed #e6ebe5;
 }
 .sa-label{
-  display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#8b9a95;
+  display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--lx-soft);
 }
 .sa-label .ic{width:13px;height:13px}
 .sa-btns{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
@@ -224,7 +224,7 @@
 .mini-speak{
   display:inline-flex;align-items:center;justify-content:center;
   width:26px;height:24px;border:1px solid #e8ece6;border-radius:7px;
-  background:#fbfcfa;color:#6d7f79;cursor:pointer;transition:.15s ease;
+  background:#fbfcfa;color:var(--lx-soft);cursor:pointer;transition:.15s ease;
 }
 .mini-speak .ic{width:13px;height:13px}
 .mini-speak:hover{background:#eaf3ec;color:#2b5c4e;border-color:#cfdcd2}
