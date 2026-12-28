@@ -1,0 +1,28 @@
+/* ===== مركز التعلّم: القلب ❤️ دائماً أعلى يسار كل كلمة / جملة / بطاقة (مثل باقي الموقع) ===== */
+html .colloc:has(.lc-h),
+html .term:has(.lc-h),
+html .gram-tile:has(.lc-h){position:relative;padding-top:2.7rem}
+html .card-tools:has(.lc-h),
+html .audio-bar:has(.lc-h),
+html .term-tools:has(.lc-h){position:static}
+
+html .colloc .lc-h,
+html .term .lc-h,
+html .gram-tile .lc-h,
+html .card-tools .lc-h,
+html .audio-bar .lc-h,
+html .lg-mini-card .lc-h{
+  position:absolute;
+  top:.5rem;
+  left:.6rem !important;
+  right:auto !important;
+  z-index:3;
+}
+html .card.wide > .audio-bar .lc-h{top:.7rem;left:.8rem !important}
+html .term:has(.lc-h) .term-tools{margin-inline-start:auto}
+
+/* بطاقات الأمثلة الموسّعة: صف علوي للقلب ثم الكلمة والأدوات */
+html .lg-mini-card{padding-top:2.9rem;padding-inline-end:var(--pad-card,20px)}
+html .lg-mini-card .lg-say,
+html .lg-mini-card .lg-forms{position:static}
+html .lg-forms>.lc-h{border:0;padding:0;border-radius:0;background:none}

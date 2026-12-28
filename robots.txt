@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://learningweb309.github.io/lughaty/sitemap.xml
