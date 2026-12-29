@@ -1,2 +1,3 @@
-// نقطة الدخول: تحميل تطبيق «لُغتي» (يُنشئ جذر React بنفسه على العنصر #root)
-import "./App";
+// Entry point — loads the Loghaty (لُغتي) application bundle.
+// The app mounts itself into <div id="root"> and styles itself (CSS is bundled inside).
+import "./site/app.js";
