@@ -1,10 +1,2 @@
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import "./index.css";
-import App from "./App";
-
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>
-);
+// لُغتي — نقطة الدخول: تحميل تطبيق القاموس والتعلّم (يركّب نفسه داخل #root)
+import "./App";
